@@ -1,72 +1,97 @@
-<svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" font-family="monospace, sans-serif">
-  <rect width="700" height="340" fill="#0d1117" rx="12"/>
+<svg viewBox="0 0 700 375" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="700" height="375" fill="#0d1117" rx="12"/>
 
-  <text x="350" y="28" text-anchor="middle" font-size="14" fill="#e6edf3" font-weight="bold" font-family="sans-serif">Matrix Stack — Push, Trasforma, Pop</text>
+  <text x="350" y="28" text-anchor="middle" font-size="14" fill="#e6edf3" font-weight="bold">Matrix Stack — Push, Trasforma, Pop</text>
 
-  <!-- ===== LEFT: Matrix Stack ===== -->
-  <text x="130" y="52" text-anchor="middle" font-size="11" fill="#8b949e" font-family="sans-serif">Stack delle matrici</text>
+  <!-- Divider -->
+  <line x1="258" y1="42" x2="258" y2="362" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
 
-  <!-- Stack visual - before push -->
-  <text x="40" y="74" font-size="10" fill="#6e7681" font-family="sans-serif">Prima:</text>
-  <rect x="80"  y="60" width="100" height="28" rx="4" fill="#1c2333" stroke="#1f6feb" stroke-width="1.5"/>
-  <text x="130" y="79" text-anchor="middle" font-size="11" fill="#388bfd">Identità</text>
+  <!-- ============================================================
+       LEFT PANEL — visuale dello stack (x=0..258)
+       Rects centrati in x=145 (x=90..190 w=100)
+       Labels a x=12
+  ============================================================ -->
+  <text x="145" y="50" text-anchor="middle" font-size="11" fill="#8b949e">Stack delle matrici</text>
 
-  <!-- glPushMatrix -->
-  <text x="40" y="115" font-size="10" fill="#2ea043" font-family="sans-serif">Push:</text>
-  <rect x="80"  y="100" width="100" height="28" rx="4" fill="#0f2419" stroke="#2ea043" stroke-width="2"/>
-  <text x="130" y="119" text-anchor="middle" font-size="11" fill="#2ea043">Copia</text>
-  <rect x="80"  y="130" width="100" height="28" rx="4" fill="#1c2333" stroke="#1f6feb" stroke-width="1.5"/>
-  <text x="130" y="149" text-anchor="middle" font-size="11" fill="#388bfd">Identità</text>
-  <!-- stack bracket -->
-  <line x1="75" y1="98" x2="65" y2="98" stroke="#2ea043" stroke-width="1.5"/>
-  <line x1="65" y1="98" x2="65" y2="160" stroke="#2ea043" stroke-width="1.5"/>
-  <line x1="65" y1="160" x2="75" y2="160" stroke="#2ea043" stroke-width="1.5"/>
-  <text x="58" y="133" text-anchor="middle" font-size="18" fill="#2ea043" transform="rotate(-90,58,133)">stack</text>
+  <!-- ① Prima: una sola matrice nello stack -->
+  <text x="12" y="74" font-size="10" fill="#6e7681">① Prima</text>
+  <rect x="90" y="60" width="100" height="28" rx="4" fill="#1c2333" stroke="#1f6feb" stroke-width="1.5"/>
+  <text x="140" y="79" text-anchor="middle" font-size="11" fill="#388bfd">Identità</text>
 
-  <!-- Trasformazioni -->
-  <text x="40" y="205" font-size="10" fill="#d29922" font-family="sans-serif">Modifica:</text>
-  <rect x="80"  y="190" width="100" height="28" rx="4" fill="#1a1500" stroke="#d29922" stroke-width="2"/>
-  <text x="130" y="209" text-anchor="middle" font-size="10" fill="#d29922">R·S·T Matrice</text>
-  <rect x="80"  y="220" width="100" height="28" rx="4" fill="#1c2333" stroke="#1f6feb" stroke-width="1.5"/>
-  <text x="130" y="239" text-anchor="middle" font-size="11" fill="#388bfd">Identità</text>
+  <!-- Arrow ①→② -->
+  <line x1="140" y1="88" x2="140" y2="103" stroke="#6e7681" stroke-width="1.5" marker-end="url(#aa)"/>
+  <text x="155" y="98" font-size="9" fill="#6e7681">glPushMatrix()</text>
 
-  <!-- glPopMatrix -->
-  <text x="40" y="285" font-size="10" fill="#f85149" font-family="sans-serif">Pop:</text>
-  <rect x="80"  y="270" width="100" height="28" rx="4" fill="#1c2333" stroke="#1f6feb" stroke-width="1.5"/>
-  <text x="130" y="289" text-anchor="middle" font-size="11" fill="#388bfd">Identità</text>
-  <text x="130" y="314" text-anchor="middle" font-size="10" fill="#6e7681" font-family="sans-serif">torna com'era</text>
+  <!-- ② Push: la matrice viene copiata in cima allo stack -->
+  <text x="12" y="125" font-size="10" fill="#2ea043">② Push</text>
 
-  <!-- arrows between states -->
-  <line x1="130" y1="88"  x2="130" y2="98"  stroke="#6e7681" stroke-width="1" marker-end="url(#aa)"/>
-  <line x1="130" y1="158" x2="130" y2="188" stroke="#6e7681" stroke-width="1" marker-end="url(#aa)"/>
-  <line x1="130" y1="248" x2="130" y2="268" stroke="#6e7681" stroke-width="1" marker-end="url(#aa)"/>
+  <!-- Bracket a sinistra dei due rect -->
+  <line x1="83" y1="106" x2="73" y2="106" stroke="#2ea043" stroke-width="1.5"/>
+  <line x1="73" y1="106" x2="73" y2="168" stroke="#2ea043" stroke-width="1.5"/>
+  <line x1="73" y1="168" x2="83" y2="168" stroke="#2ea043" stroke-width="1.5"/>
+  <!-- "stack" label accanto al bracket, ben separata dalle label di stato -->
+  <text x="71" y="141" text-anchor="middle" font-size="8" fill="#2ea043" transform="rotate(-90,71,141)">stack</text>
 
-  <!-- ===== RIGHT: Transformations detail ===== -->
-  <line x1="260" y1="40" x2="260" y2="325" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="90" y="106" width="100" height="28" rx="4" fill="#0f2419" stroke="#2ea043" stroke-width="2"/>
+  <text x="140" y="125" text-anchor="middle" font-size="11" fill="#2ea043">Copia  ◀ top</text>
+  <rect x="90" y="136" width="100" height="28" rx="4" fill="#1c2333" stroke="#1f6feb" stroke-width="1.5"/>
+  <text x="140" y="155" text-anchor="middle" font-size="11" fill="#388bfd">Identità</text>
 
-  <text x="480" y="52" text-anchor="middle" font-size="11" fill="#8b949e" font-family="sans-serif">Le tre trasformazioni (TRS)</text>
+  <!-- Arrow ②→③ -->
+  <line x1="140" y1="164" x2="140" y2="179" stroke="#6e7681" stroke-width="1.5" marker-end="url(#aa)"/>
+  <text x="155" y="174" font-size="9" fill="#6e7681">Rotate / Scale / Translate</text>
+
+  <!-- ③ Modifica: la copia in cima viene trasformata, l'originale resta intatto -->
+  <text x="12" y="201" font-size="10" fill="#d29922">③ Modifica</text>
+
+  <!-- Bracket stesso schema -->
+  <line x1="83" y1="182" x2="73" y2="182" stroke="#d29922" stroke-width="1.5"/>
+  <line x1="73" y1="182" x2="73" y2="244" stroke="#d29922" stroke-width="1.5"/>
+  <line x1="73" y1="244" x2="83" y2="244" stroke="#d29922" stroke-width="1.5"/>
+  <text x="71" y="217" text-anchor="middle" font-size="8" fill="#d29922" transform="rotate(-90,71,217)">stack</text>
+
+  <rect x="90" y="182" width="100" height="28" rx="4" fill="#1a1500" stroke="#d29922" stroke-width="2"/>
+  <text x="140" y="201" text-anchor="middle" font-size="10" fill="#d29922">R·S·T  ◀ modificata</text>
+  <rect x="90" y="212" width="100" height="28" rx="4" fill="#1c2333" stroke="#1f6feb" stroke-width="1.5"/>
+  <text x="140" y="231" text-anchor="middle" font-size="11" fill="#388bfd">Identità  ✓ intatta</text>
+
+  <!-- Arrow ③→④ -->
+  <line x1="140" y1="240" x2="140" y2="255" stroke="#6e7681" stroke-width="1.5" marker-end="url(#aa)"/>
+  <text x="155" y="250" font-size="9" fill="#6e7681">glPopMatrix()</text>
+
+  <!-- ④ Pop: la copia viene rimossa, ritorna lo stato originale -->
+  <text x="12" y="277" font-size="10" fill="#f85149">④ Pop</text>
+  <rect x="90" y="260" width="100" height="28" rx="4" fill="#1c2333" stroke="#1f6feb" stroke-width="1.5"/>
+  <text x="140" y="279" text-anchor="middle" font-size="11" fill="#388bfd">Identità</text>
+  <text x="140" y="302" text-anchor="middle" font-size="10" fill="#2ea043">✅ restaurato come prima</text>
+
+  <!-- ============================================================
+       RIGHT PANEL — le tre trasformazioni (x=268..695, box w=412)
+  ============================================================ -->
+  <text x="478" y="50" text-anchor="middle" font-size="11" fill="#8b949e">Le tre trasformazioni (TRS)</text>
 
   <!-- Rotate -->
-  <rect x="275" y="60" width="400" height="70" rx="8" fill="#1a1500" stroke="#d29922" stroke-width="1.5"/>
-  <text x="290" y="80" font-size="12" fill="#d29922" font-weight="bold">🔄 glRotatef(angolo, x, y, z)</text>
-  <text x="290" y="98" font-size="10" fill="#8b949e">Ruota intorno all'asse (x,y,z) di "angolo" gradi</text>
-  <text x="290" y="114" font-size="10" fill="#6e7681">es: glRotatef(10, 0, 0, 1) → ruota di 10° attorno all'asse Z</text>
+  <rect x="272" y="58" width="412" height="72" rx="8" fill="#1a1500" stroke="#d29922" stroke-width="1.5"/>
+  <text x="288" y="79" font-size="12" fill="#d29922" font-weight="bold">🔄  glRotatef(angolo, x, y, z)</text>
+  <text x="288" y="97" font-size="10" fill="#8b949e">Ruota attorno all'asse (x,y,z) di "angolo" gradi</text>
+  <text x="288" y="114" font-size="9" fill="#6e7681" font-family="monospace">glRotatef(10, 0, 0, 1)  →  10° attorno all'asse Z</text>
 
   <!-- Scale -->
-  <rect x="275" y="145" width="400" height="70" rx="8" fill="#0f1e10" stroke="#2ea043" stroke-width="1.5"/>
-  <text x="290" y="165" font-size="12" fill="#2ea043" font-weight="bold">⬛ glScalef(x, y, z)</text>
-  <text x="290" y="183" font-size="10" fill="#8b949e">Scala l'oggetto lungo i tre assi</text>
-  <text x="290" y="199" font-size="10" fill="#6e7681">es: glScalef(0.7, 0.5, 1) → schiaccia orizzontale e verticale</text>
+  <rect x="272" y="145" width="412" height="72" rx="8" fill="#0f1e10" stroke="#2ea043" stroke-width="1.5"/>
+  <text x="288" y="166" font-size="12" fill="#2ea043" font-weight="bold">⬛  glScalef(x, y, z)</text>
+  <text x="288" y="184" font-size="10" fill="#8b949e">Scala l'oggetto lungo i tre assi (1.0 = invariato)</text>
+  <text x="288" y="201" font-size="9" fill="#6e7681" font-family="monospace">glScalef(0.7, 0.5, 1)   →  70% in X, 50% in Y</text>
 
   <!-- Translate -->
-  <rect x="275" y="230" width="400" height="70" rx="8" fill="#1c2333" stroke="#1f6feb" stroke-width="1.5"/>
-  <text x="290" y="250" font-size="12" fill="#388bfd" font-weight="bold">➡️  glTranslatef(x, y, z)</text>
-  <text x="290" y="268" font-size="10" fill="#8b949e">Sposta l'oggetto nello spazio</text>
-  <text x="290" y="284" font-size="10" fill="#6e7681">es: glTranslatef(0, 0.5, 0) → sposta in su di 0.5 unità</text>
+  <rect x="272" y="232" width="412" height="72" rx="8" fill="#1c2333" stroke="#1f6feb" stroke-width="1.5"/>
+  <text x="288" y="253" font-size="12" fill="#388bfd" font-weight="bold">➡️   glTranslatef(x, y, z)</text>
+  <text x="288" y="271" font-size="10" fill="#8b949e">Sposta l'oggetto nello spazio</text>
+  <text x="288" y="288" font-size="9" fill="#6e7681" font-family="monospace">glTranslatef(0, 0.5, 0) →  sposta in su di 0.5</text>
 
-  <!-- Warning: order matters -->
-  <rect x="275" y="310" width="400" height="22" rx="4" fill="#2d1a00" stroke="#d29922" stroke-width="1"/>
-  <text x="285" y="325" font-size="10" fill="#d29922" font-family="sans-serif">⚠️  L'ordine conta! Le matrici si moltiplicano da destra verso sinistra.</text>
+  <!-- Warning: 2 lines, box alto 38px -->
+  <rect x="272" y="318" width="412" height="38" rx="4" fill="#2d1a00" stroke="#d29922" stroke-width="1"/>
+  <text x="282" y="333" font-size="10" fill="#d29922">⚠️  L'ordine delle trasformazioni conta!</text>
+  <text x="282" y="348" font-size="10" fill="#d29922">    Le matrici si moltiplicano da destra verso sinistra.</text>
 
   <defs>
     <marker id="aa" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
