@@ -1,63 +1,54 @@
-<svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
-  <rect width="700" height="200" fill="#0d1117" rx="12"/>
+<svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect width="700" height="220" fill="#0d1117" rx="12"/>
+  <text x="350" y="24" text-anchor="middle" font-size="15" fill="#e6edf3" font-weight="bold">La Pipeline di Rendering OpenGL (semplificata)</text>
 
-  <text x="350" y="28" text-anchor="middle" font-size="14" fill="#e6edf3" font-weight="bold">La Pipeline di Rendering OpenGL (semplificata)</text>
+  <g>
+    <rect x="20" y="50" width="100" height="82" rx="8" fill="#1c2333" stroke="#1f6feb" stroke-width="2"/>
+    <text x="70" y="70" text-anchor="middle" font-size="20">📍</text>
+    <text x="70" y="92" text-anchor="middle" font-size="11" fill="#388bfd" font-weight="bold">Vertici</text>
+    <text x="70" y="108" text-anchor="middle" font-size="9" fill="#8b949e">CPU invia</text>
+    <text x="70" y="120" text-anchor="middle" font-size="9" fill="#8b949e">coordinate</text>
+  </g>
+  <line x1="120" y1="91" x2="150" y2="91" stroke="#30363d" stroke-width="2" marker-end="url(#ap)"/>
 
-  <!-- Steps -->
-  <!-- 1: Vertici -->
-  <rect x="20" y="55" width="100" height="70" rx="8" fill="#1c2333" stroke="#1f6feb" stroke-width="2"/>
-  <text x="70" y="82" text-anchor="middle" font-size="22">📍</text>
-  <text x="70" y="100" text-anchor="middle" font-size="11" fill="#388bfd" font-weight="bold">Vertici</text>
-  <text x="70" y="115" text-anchor="middle" font-size="9" fill="#6e7681">CPU invia</text>
-  <text x="70" y="127" text-anchor="middle" font-size="9" fill="#6e7681">coordinate</text>
+  <g>
+    <rect x="150" y="50" width="110" height="82" rx="8" fill="#1c1f2e" stroke="#8957e5" stroke-width="2"/>
+    <text x="205" y="70" text-anchor="middle" font-size="20">🔷</text>
+    <text x="205" y="92" text-anchor="middle" font-size="11" fill="#a371f7" font-weight="bold">Vertex</text>
+    <text x="205" y="106" text-anchor="middle" font-size="11" fill="#a371f7" font-weight="bold">Shader</text>
+    <text x="205" y="121" text-anchor="middle" font-size="8.5" fill="#8b949e">trasforma posizioni</text>
+  </g>
+  <line x1="260" y1="91" x2="290" y2="91" stroke="#30363d" stroke-width="2" marker-end="url(#ap)"/>
 
-  <!-- Arrow -->
-  <line x1="120" y1="90" x2="150" y2="90" stroke="#30363d" stroke-width="2" marker-end="url(#ap)"/>
+  <g>
+    <rect x="290" y="50" width="110" height="82" rx="8" fill="#1a1f1a" stroke="#2ea043" stroke-width="2"/>
+    <text x="345" y="70" text-anchor="middle" font-size="20">🔺</text>
+    <text x="345" y="92" text-anchor="middle" font-size="11" fill="#2ea043" font-weight="bold">Rasterizzazione</text>
+    <text x="345" y="121" text-anchor="middle" font-size="8.5" fill="#8b949e">triangolo → pixel</text>
+  </g>
+  <line x1="400" y1="91" x2="430" y2="91" stroke="#30363d" stroke-width="2" marker-end="url(#ap)"/>
 
-  <!-- 2: Vertex Shader -->
-  <rect x="150" y="55" width="110" height="70" rx="8" fill="#1c1f2e" stroke="#8957e5" stroke-width="2"/>
-  <text x="205" y="82" text-anchor="middle" font-size="22">🔷</text>
-  <text x="205" y="100" text-anchor="middle" font-size="11" fill="#a371f7" font-weight="bold">Vertex</text>
-  <text x="205" y="113" text-anchor="middle" font-size="11" fill="#a371f7" font-weight="bold">Shader</text>
-  <text x="205" y="127" text-anchor="middle" font-size="9" fill="#6e7681">trasforma posizioni</text>
+  <g>
+    <rect x="430" y="50" width="110" height="82" rx="8" fill="#1a1410" stroke="#d29922" stroke-width="2"/>
+    <text x="485" y="70" text-anchor="middle" font-size="20">🎨</text>
+    <text x="485" y="92" text-anchor="middle" font-size="11" fill="#d29922" font-weight="bold">Fragment</text>
+    <text x="485" y="106" text-anchor="middle" font-size="11" fill="#d29922" font-weight="bold">Shader</text>
+    <text x="485" y="121" text-anchor="middle" font-size="8.5" fill="#8b949e">colore di ogni pixel</text>
+  </g>
+  <line x1="540" y1="91" x2="570" y2="91" stroke="#30363d" stroke-width="2" marker-end="url(#ap)"/>
 
-  <!-- Arrow -->
-  <line x1="260" y1="90" x2="290" y2="90" stroke="#30363d" stroke-width="2" marker-end="url(#ap)"/>
+  <g>
+    <rect x="570" y="50" width="110" height="82" rx="8" fill="#0f2419" stroke="#06b6d4" stroke-width="2"/>
+    <text x="625" y="70" text-anchor="middle" font-size="20">🖥️</text>
+    <text x="625" y="92" text-anchor="middle" font-size="11" fill="#06b6d4" font-weight="bold">Framebuffer</text>
+    <text x="625" y="121" text-anchor="middle" font-size="8.5" fill="#8b949e">→ schermo</text>
+  </g>
 
-  <!-- 3: Rasterizzazione -->
-  <rect x="290" y="55" width="110" height="70" rx="8" fill="#1a1f1a" stroke="#2ea043" stroke-width="2"/>
-  <text x="345" y="82" text-anchor="middle" font-size="22">🔺</text>
-  <text x="345" y="100" text-anchor="middle" font-size="11" fill="#2ea043" font-weight="bold">Rasteriz-</text>
-  <text x="345" y="113" text-anchor="middle" font-size="11" fill="#2ea043" font-weight="bold">zazione</text>
-  <text x="345" y="127" text-anchor="middle" font-size="9" fill="#6e7681">triangolo → pixel</text>
+  <rect x="18" y="47" width="104" height="88" rx="8" fill="none" stroke="#f0883e" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="70" y="147" text-anchor="middle" font-size="9" fill="#f0883e">← siamo qui</text>
 
-  <!-- Arrow -->
-  <line x1="400" y1="90" x2="430" y2="90" stroke="#30363d" stroke-width="2" marker-end="url(#ap)"/>
-
-  <!-- 4: Fragment Shader -->
-  <rect x="430" y="55" width="110" height="70" rx="8" fill="#1a1410" stroke="#d29922" stroke-width="2"/>
-  <text x="485" y="82" text-anchor="middle" font-size="22">🎨</text>
-  <text x="485" y="100" text-anchor="middle" font-size="11" fill="#d29922" font-weight="bold">Fragment</text>
-  <text x="485" y="113" text-anchor="middle" font-size="11" fill="#d29922" font-weight="bold">Shader</text>
-  <text x="485" y="127" text-anchor="middle" font-size="9" fill="#6e7681">colore di ogni pixel</text>
-
-  <!-- Arrow -->
-  <line x1="540" y1="90" x2="570" y2="90" stroke="#30363d" stroke-width="2" marker-end="url(#ap)"/>
-
-  <!-- 5: Framebuffer -->
-  <rect x="570" y="55" width="110" height="70" rx="8" fill="#0f2419" stroke="#06b6d4" stroke-width="2"/>
-  <text x="625" y="82" text-anchor="middle" font-size="22">🖥️</text>
-  <text x="625" y="100" text-anchor="middle" font-size="11" fill="#06b6d4" font-weight="bold">Frame-</text>
-  <text x="625" y="113" text-anchor="middle" font-size="11" fill="#06b6d4" font-weight="bold">buffer</text>
-  <text x="625" y="127" text-anchor="middle" font-size="9" fill="#6e7681">→ schermo</text>
-
-  <!-- Note at bottom -->
-  <text x="350" y="162" text-anchor="middle" font-size="10" fill="#6e7681">In questo step usiamo OpenGL "immediato" (legacy): glBegin/glEnd.</text>
-  <text x="350" y="178" text-anchor="middle" font-size="10" fill="#6e7681">Nei prossimi step scriveremo Vertex Shader e Fragment Shader in GLSL.</text>
-
-  <!-- Highlight current stage (step 7 uses immediate mode, which is pre-shader) -->
-  <rect x="20" y="50" width="100" height="80" rx="8" fill="none" stroke="#f0883e" stroke-width="2" stroke-dasharray="4,3"/>
-  <text x="70" y="145" text-anchor="middle" font-size="9" fill="#f0883e">← siamo qui</text>
+  <text x="350" y="178" text-anchor="middle" font-size="10" fill="#8b949e">In questo step usiamo OpenGL immediato (legacy): glBegin/glEnd.</text>
+  <text x="350" y="194" text-anchor="middle" font-size="10" fill="#8b949e">Nei prossimi step scriveremo Vertex Shader e Fragment Shader in GLSL.</text>
 
   <defs>
     <marker id="ap" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
