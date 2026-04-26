@@ -50,7 +50,7 @@
   <text x="720" y="143" text-anchor="middle" font-size="10" fill="#f0883e">triangolo</text>
 
   <!-- Header label -->
-  <text x="410" y="28" text-anchor="middle" font-size="14" fill="#e6edf3" font-weight="bold">Tutorial OpenGL 2022 — Percorso</text>
+  <text x="410" y="28" text-anchor="middle" font-size="14" fill="#e6edf3" font-weight="bold">Tutorial OpenGL — Percorso</text>
   <text x="410" y="48" text-anchor="middle" font-size="11" fill="#6e7681">da "Hello world" al primo oggetto 3D</text>
 
   <!-- Arrows between commits -->

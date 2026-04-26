@@ -1,6 +1,6 @@
-# 🎮 OpenGL 2022 — Guida passo passo
+# 🎮 Tutorial OpenGL — Guida passo passo
 
-> **Progetto di Grafica 3D in Python** — ISIS Andrea Ponti 2022
+> **Progetto di Grafica 3D in Python** — ISIS Andrea Ponti
 
 Benvenuto nella wiki del tutorial! Ogni pagina corrisponde a un commit del repository e accompagna lo studente dalla configurazione dell'ambiente fino alla realizzazione di una scena 3D completa con luci, texture e modelli.
 
