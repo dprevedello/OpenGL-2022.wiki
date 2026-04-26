@@ -1,51 +1,61 @@
-<svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
-  <rect width="700" height="320" fill="#0d1117" rx="12"/>
+<svg viewBox="0 0 700 325" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="700" height="325" fill="#0d1117" rx="12"/>
 
   <text x="350" y="28" text-anchor="middle" font-size="14" fill="#e6edf3" font-weight="bold">Proiezione Ortografica vs Prospettica</text>
 
-  <!-- ===== LEFT: Orthographic ===== -->
-  <text x="160" y="52" text-anchor="middle" font-size="12" fill="#8b949e">Ortografica (senza gluPerspective)</text>
+  <!-- ============================================================
+       LEFT PANEL — Ortografica (x=0..340)
+       Frustum: box rettangolare, raggi paralleli
+  ============================================================ -->
+  <text x="165" y="52" text-anchor="middle" font-size="12" fill="#8b949e">Ortografica (senza gluPerspective)</text>
 
-  <!-- Frustum parallel lines -->
-  <line x1="60"  y1="90"  x2="260" y2="90"  stroke="#30363d" stroke-width="1" stroke-dasharray="4,2"/>
-  <line x1="60"  y1="220" x2="260" y2="220" stroke="#30363d" stroke-width="1" stroke-dasharray="4,2"/>
-  <line x1="60"  y1="90"  x2="60"  y2="220" stroke="#30363d" stroke-width="1" stroke-dasharray="4,2"/>
+  <!-- Boundary dashed box -->
+  <line x1="60"  y1="88"  x2="270" y2="88"  stroke="#30363d" stroke-width="1" stroke-dasharray="4,2"/>
+  <line x1="60"  y1="225" x2="270" y2="225" stroke="#30363d" stroke-width="1" stroke-dasharray="4,2"/>
+  <line x1="60"  y1="88"  x2="60"  y2="225" stroke="#30363d" stroke-width="1" stroke-dasharray="4,2"/>
 
-  <!-- Near plane -->
-  <line x1="100" y1="90"  x2="100" y2="220" stroke="#1f6feb" stroke-width="2"/>
+  <!-- Near plane (schermo) -->
+  <rect x="95" y="86" width="10" height="141" rx="2" fill="#2ea043" fill-opacity="0.25" stroke="#2ea043" stroke-width="1.5"/>
+
   <!-- Far plane -->
-  <line x1="240" y1="90"  x2="240" y2="220" stroke="#1f6feb" stroke-width="2"/>
+  <line x1="255" y1="88" x2="255" y2="225" stroke="#1f6feb" stroke-width="1.5" stroke-dasharray="3,2"/>
 
-  <!-- Two equal-size squares at different depths -->
-  <!-- Near square -->
-  <rect x="110" y="120" width="40" height="40" fill="none" stroke="#f0883e" stroke-width="2"/>
-  <text x="130" y="175" text-anchor="middle" font-size="9" fill="#f0883e">vicino</text>
-  <!-- Far square — same pixel size -->
-  <rect x="185" y="120" width="40" height="40" fill="none" stroke="#f0883e" stroke-width="2"/>
-  <text x="205" y="175" text-anchor="middle" font-size="9" fill="#f0883e">lontano</text>
+  <!-- Eye — a sinistra della boundary line -->
+  <circle cx="55" cy="156" r="9" fill="#8957e5" stroke="#a371f7" stroke-width="1.5"/>
+  <text x="55" y="160" text-anchor="middle" font-size="10" fill="white">👁</text>
 
-  <!-- Screen -->
-  <rect x="95" y="88" width="10" height="134" rx="2" fill="#2ea043" fill-opacity="0.3" stroke="#2ea043" stroke-width="1.5"/>
-  <text x="85" y="262" text-anchor="middle" font-size="9" fill="#2ea043">schermo</text>
+  <!-- Oggetti nella scena — stessa dimensione, profondità diversa -->
+  <!-- Vicino -->
+  <rect x="115" y="116" width="38" height="38" fill="none" stroke="#f0883e" stroke-width="2"/>
+  <!-- Lontano — stessa dimensione reale -->
+  <rect x="195" y="116" width="38" height="38" fill="none" stroke="#f0883e" stroke-width="2"/>
 
-  <!-- eye -->
-  <circle cx="65" cy="155" r="8" fill="#8957e5" stroke="#a371f7" stroke-width="1.5"/>
-  <text x="65" y="159" text-anchor="middle" font-size="9" fill="white">👁</text>
+  <!-- Raggi paralleli (orizzontali) che attraversano la scena fino all'eye -->
+  <line x1="55" y1="120" x2="260" y2="120" stroke="#6e7681" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="55" y1="152" x2="260" y2="152" stroke="#6e7681" stroke-width="1" stroke-dasharray="3,2"/>
 
-  <!-- parallel projection rays -->
-  <line x1="95"  y1="120" x2="65"  y2="120" stroke="#6e7681" stroke-width="1" stroke-dasharray="3,2"/>
-  <line x1="95"  y1="160" x2="65"  y2="160" stroke="#6e7681" stroke-width="1" stroke-dasharray="3,2"/>
+  <!-- Labels oggetti -->
+  <text x="134" y="170" text-anchor="middle" font-size="9" fill="#f0883e">vicino</text>
+  <text x="214" y="170" text-anchor="middle" font-size="9" fill="#f0883e">lontano</text>
 
-  <text x="160" y="285" text-anchor="middle" font-size="10" fill="#da3633">❌ Nessuna sensazione di profondità</text>
-  <text x="160" y="300" text-anchor="middle" font-size="10" fill="#8b949e">oggetti uguali = dimensioni uguali</text>
+  <!-- Label schermo (centrata sul rect) -->
+  <text x="100" y="243" text-anchor="middle" font-size="9" fill="#2ea043">schermo</text>
+
+  <!-- Risultato -->
+  <text x="165" y="274" text-anchor="middle" font-size="10" fill="#da3633">❌ Nessuna sensazione di profondità</text>
+  <text x="165" y="290" text-anchor="middle" font-size="10" fill="#8b949e">stessa dimensione reale = stessa dimensione pixel</text>
 
   <!-- Divider -->
-  <line x1="350" y1="40" x2="350" y2="310" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="345" y1="40" x2="345" y2="312" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
 
-  <!-- ===== RIGHT: Perspective ===== -->
+  <!-- ============================================================
+       RIGHT PANEL — Prospettica (x=355..695)
+       Eye: (390, 156), slope frustum: ±0.25
+       Near x=430: y=145..165   Far x=610: y=100..210
+  ============================================================ -->
   <text x="530" y="52" text-anchor="middle" font-size="12" fill="#8b949e">Prospettica (gluPerspective)</text>
 
-  <!-- Frustum converging lines -->
+    <!-- Frustum converging lines -->
   <line x1="390" y1="155" x2="650" y2="90"  stroke="#30363d" stroke-width="1" stroke-dasharray="4,2"/>
   <line x1="390" y1="155" x2="650" y2="220" stroke="#30363d" stroke-width="1" stroke-dasharray="4,2"/>
 
@@ -72,20 +82,21 @@
   <rect x="425" y="116" width="10" height="76" rx="2" fill="#2ea043" fill-opacity="0.3" stroke="#2ea043" stroke-width="1.5"/>
   <text x="420" y="208" text-anchor="middle" font-size="9" fill="#2ea043">schermo</text>
 
-  <!-- eye point -->
-  <circle cx="390" cy="155" r="8" fill="#8957e5" stroke="#a371f7" stroke-width="1.5"/>
-  <text x="390" y="159" text-anchor="middle" font-size="9" fill="white">👁</text>
-
   <!-- converging rays -->
   <line x1="425" y1="128" x2="390" y2="155" stroke="#6e7681" stroke-width="1" stroke-dasharray="3,2"/>
   <line x1="425" y1="192" x2="390" y2="155" stroke="#6e7681" stroke-width="1" stroke-dasharray="3,2"/>
 
+  <!-- eye point -->
+  <circle cx="390" cy="155" r="8" fill="#8957e5" stroke="#a371f7" stroke-width="1.5"/>
+  <text x="390" y="159" text-anchor="middle" font-size="9" fill="white">👁</text>
+  
   <!-- near / far labels -->
-  <text x="430" y="115" text-anchor="middle" font-size="8" fill="#1f6feb">near</text>
-  <text x="610" y="115" text-anchor="middle" font-size="8" fill="#1f6feb">far</text>
-  <text x="430" y="110" text-anchor="middle" font-size="8" fill="#6e7681">0.1</text>
-  <text x="610" y="110" text-anchor="middle" font-size="8" fill="#6e7681">50.0</text>
+  <text x="430" y="108" text-anchor="middle" font-size="8" fill="#1f6feb">near</text>
+  <text x="610" y="85" text-anchor="middle" font-size="8" fill="#1f6feb">far</text>
+  <text x="430" y="99" text-anchor="middle" font-size="8" fill="#6e7681">0.1</text>
+  <text x="610" y="76" text-anchor="middle" font-size="8" fill="#6e7681">50.0</text>ext>
 
-  <text x="530" y="285" text-anchor="middle" font-size="10" fill="#2ea043">✅ Sensazione di profondità realistica</text>
-  <text x="530" y="300" text-anchor="middle" font-size="10" fill="#8b949e">oggetti lontani = più piccoli sullo schermo</text>
+  <!-- Risultato -->
+  <text x="530" y="274" text-anchor="middle" font-size="10" fill="#2ea043">✅ Sensazione di profondità realistica</text>
+  <text x="530" y="290" text-anchor="middle" font-size="10" fill="#8b949e">oggetti lontani appaiono più piccoli sullo schermo</text>
 </svg>
