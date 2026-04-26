@@ -1,0 +1,88 @@
+<svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="700" height="300" fill="#0d1117" rx="12"/>
+
+  <text x="350" y="28" text-anchor="middle" font-size="14" fill="#e6edf3" font-weight="bold">Interpolazione lineare del colore</text>
+
+  <!-- ===== LEFT: Un solo colore (step 7) ===== -->
+  <text x="160" y="55" text-anchor="middle" font-size="11" fill="#8b949e">Step precedente — colore uniforme</text>
+
+  <!-- Triangle uniform color -->
+  <polygon points="160,230 80,260 240,260" fill="#cccc00" stroke="none"/>
+  <!-- vertex dots -->
+  <circle cx="160" cy="230" r="6" fill="#cccc00" stroke="#e6edf3" stroke-width="1.5"/>
+  <circle cx="80"  cy="260" r="6" fill="#cccc00" stroke="#e6edf3" stroke-width="1.5"/>
+  <circle cx="240" cy="260" r="6" fill="#cccc00" stroke="#e6edf3" stroke-width="1.5"/>
+
+  <!-- glColor labels -->
+  <rect x="100" y="208" width="120" height="18" rx="3" fill="#1c1c00"/>
+  <text x="160" y="221" text-anchor="middle" font-size="10" fill="#cccc00">glColor3f(1, 0.8, 0)</text>
+
+  <!-- code snippet -->
+  <rect x="30" y="270" width="260" height="22" rx="4" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="160" y="285" text-anchor="middle" font-size="10" fill="#6e7681">glColor3f(1, 0.8, 0)  → tutti i vertici</text>
+
+  <!-- Divider -->
+  <line x1="335" y1="40" x2="335" y2="290" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- ===== RIGHT: Interpolazione (step 8) ===== -->
+  <text x="520" y="55" text-anchor="middle" font-size="11" fill="#8b949e">Step attuale — colore per vertice</text>
+
+  <!-- Triangle with gradient: defs linearGradient won't work perfectly for triangular gradient,
+       so let's draw it with a polygon and approximate using a radial/manual approach.
+       We'll use a clipPath + three overlapping radial gradients approach. -->
+  <defs>
+    <clipPath id="tri">
+      <polygon points="520,160 420,260 620,260"/>
+    </clipPath>
+    <!-- Red from top vertex -->
+    <radialGradient id="gR" cx="520" cy="160" r="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#ff0000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ff0000" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Green from bottom-left -->
+    <radialGradient id="gG" cx="420" cy="260" r="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#00ff00" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#00ff00" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Blue from bottom-right -->
+    <radialGradient id="gB" cx="620" cy="260" r="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#0000ff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#0000ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Base dark fill then overlay gradients -->
+  <polygon points="520,160 420,260 620,260" fill="#111" clip-path="url(#tri)"/>
+  <rect x="400" y="145" width="240" height="130" fill="url(#gR)" clip-path="url(#tri)"/>
+  <rect x="400" y="145" width="240" height="130" fill="url(#gG)" clip-path="url(#tri)"/>
+  <rect x="400" y="145" width="240" height="130" fill="url(#gB)" clip-path="url(#tri)"/>
+  <!-- Triangle outline -->
+  <polygon points="520,160 420,260 620,260" fill="none" stroke="#e6edf3" stroke-width="1" stroke-opacity="0.3"/>
+
+  <!-- Vertex color dots and labels -->
+  <circle cx="520" cy="160" r="6" fill="#ff3333" stroke="#e6edf3" stroke-width="1.5"/>
+  <rect x="462" y="140" width="116" height="16" rx="3" fill="#2a0000"/>
+  <text x="520" y="152" text-anchor="middle" font-size="10" fill="#ff6666">glColor3f(1, 0, 0) 🔴</text>
+
+  <circle cx="420" cy="260" r="6" fill="#00cc00" stroke="#e6edf3" stroke-width="1.5"/>
+  <rect x="340" y="264" width="116" height="16" rx="3" fill="#002200"/>
+  <text x="398" y="276" text-anchor="start" font-size="10" fill="#66ff66">glColor3f(0, 1, 0) 🟢</text>
+
+  <circle cx="620" cy="260" r="6" fill="#3333ff" stroke="#e6edf3" stroke-width="1.5"/>
+  <rect x="545" y="264" width="116" height="16" rx="3" fill="#00002a"/>
+  <text x="557" y="276" text-anchor="start" font-size="10" fill="#6666ff">glColor3f(0, 0, 1) 🔵</text>
+
+  <!-- GPU interpolates label -->
+  <rect x="410" y="196" width="220" height="20" rx="4" fill="#1a1a1a" stroke="#30363d" stroke-width="1"/>
+  <text x="520" y="210" text-anchor="middle" font-size="10" fill="#f0883e">← GPU interpola automaticamente →</text>
+
+  <!-- Arrow between panels -->
+  <line x1="295" y1="180" x2="325" y2="180" stroke="#30363d" stroke-width="1.5" marker-end="url(#aw)"/>
+  <text x="310" y="172" text-anchor="middle" font-size="9" fill="#6e7681">step 8</text>
+
+  <defs>
+    <marker id="aw" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#30363d"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,70 @@
+<svg viewBox="0 0 700 310" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="700" height="310" fill="#0d1117" rx="12"/>
+
+  <text x="350" y="28" text-anchor="middle" font-size="14" fill="#e6edf3" font-weight="bold">Matrici GL_PROJECTION e GL_MODELVIEW</text>
+
+  <!-- ===== TOP: Two matrix modes ===== -->
+
+  <!-- PROJECTION box -->
+  <rect x="30" y="45" width="300" height="100" rx="8" fill="#1c2333" stroke="#1f6feb" stroke-width="2"/>
+  <text x="180" y="68" text-anchor="middle" font-size="12" fill="#388bfd" font-weight="bold">GL_PROJECTION</text>
+  <text x="50"  y="88" font-size="10" fill="#8b949e">Descrive la "fotocamera": come proiettare</text>
+  <text x="50" y="103" font-size="10" fill="#8b949e">il mondo 3D sullo schermo 2D.</text>
+  <text x="50" y="120" font-size="10" fill="#6e7681">→ Si imposta una volta sola all'avvio</text>
+  <text x="50" y="135" font-size="10" fill="#93c5fd">gluPerspective(45, w/h, 0.1, 50.0)</text>
+
+  <!-- MODELVIEW box -->
+  <rect x="370" y="45" width="300" height="100" rx="8" fill="#1a1500" stroke="#d29922" stroke-width="2"/>
+  <text x="520" y="68" text-anchor="middle" font-size="12" fill="#d29922" font-weight="bold">GL_MODELVIEW</text>
+  <text x="390" y="88" font-size="10" fill="#8b949e">Descrive dove e come sono posizionati</text>
+  <text x="390" y="103" font-size="10" fill="#8b949e">gli oggetti nella scena.</text>
+  <text x="390" y="120" font-size="10" fill="#6e7681">→ Si aggiorna ogni frame</text>
+  <text x="390" y="135" font-size="10" fill="#fbbf24">glLoadIdentity() + glTranslatef(zoom)</text>
+
+  <!-- Arrow between -->
+  <line x1="330" y1="95" x2="368" y2="95" stroke="#30363d" stroke-width="1.5" marker-end="url(#az)"/>
+  <text x="349" y="88" text-anchor="middle" font-size="8" fill="#6e7681">→</text>
+
+  <!-- ===== BOTTOM: Zoom mechanism ===== -->
+  <line x1="30" y1="160" x2="670" y2="160" stroke="#30363d" stroke-width="1" stroke-dasharray="4,2"/>
+
+  <text x="350" y="180" text-anchor="middle" font-size="12" fill="#e6edf3" font-weight="bold">Come funziona lo zoom</text>
+
+  <!-- Zoom out state -->
+  <rect x="30" y="195" width="200" height="100" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="130" y="215" text-anchor="middle" font-size="10" fill="#8b949e">zoom = -5  (lontano)</text>
+  <!-- small triangle -->
+  <polygon points="130,270 100,285 160,285" fill="none" stroke="#f0883e" stroke-width="1.5"/>
+  <text x="130" y="300" text-anchor="middle" font-size="9" fill="#6e7681">oggetto piccolo</text>
+
+  <!-- Neutral state -->
+  <rect x="250" y="195" width="200" height="100" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="350" y="215" text-anchor="middle" font-size="10" fill="#8b949e">zoom = 0  (default)</text>
+  <!-- medium triangle -->
+  <polygon points="350,258 310,285 390,285" fill="none" stroke="#f0883e" stroke-width="2"/>
+  <text x="350" y="300" text-anchor="middle" font-size="9" fill="#6e7681">oggetto normale</text>
+
+  <!-- Zoom in state -->
+  <rect x="470" y="195" width="200" height="100" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="570" y="215" text-anchor="middle" font-size="10" fill="#8b949e">zoom = +3  (vicino)</text>
+  <!-- large triangle (clipped) -->
+  <clipPath id="clipz"><rect x="470" y="195" width="200" height="100" rx="8"/></clipPath>
+  <polygon points="570,238 510,290 630,290" fill="none" stroke="#f0883e" stroke-width="2.5" clip-path="url(#clipz)"/>
+  <text x="570" y="300" text-anchor="middle" font-size="9" fill="#6e7681">oggetto grande</text>
+
+  <!-- Scroll arrows -->
+  <text x="235" y="248" text-anchor="middle" font-size="18" fill="#6e7681">🖱️</text>
+  <text x="235" y="265" text-anchor="middle" font-size="9" fill="#6e7681">rotella ↑ / tasto +</text>
+  <text x="455" y="248" text-anchor="middle" font-size="18" fill="#6e7681">🖱️</text>
+  <text x="455" y="265" text-anchor="middle" font-size="9" fill="#6e7681">rotella ↑ / tasto +</text>
+
+  <!-- Z axis arrow -->
+  <line x1="30" y1="155" x2="670" y2="155" stroke="none"/>
+  <text x="350" y="155" text-anchor="middle" font-size="9" fill="#6e7681">glTranslatef(0, 0, zoom) → sposta la camera sull'asse Z</text>
+
+  <defs>
+    <marker id="az" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#30363d"/>
+    </marker>
+  </defs>
+</svg>

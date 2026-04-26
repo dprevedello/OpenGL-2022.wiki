@@ -19,6 +19,10 @@ Benvenuto nella wiki del tutorial! Ogni pagina corrisponde a un commit del repos
 | 5 | [Personalizziamo la finestra](05-Personalizziamo-la-finestra) | Titolo, icona, tastiera | pygame |
 | 6 | [Creiamo il primo canvas OpenGL](06-Primo-canvas-OpenGL) | Contesto OpenGL e GPU | PyOpenGL |
 | 7 | [Il primo triangolo](07-Il-primo-triangolo) | Prima primitiva 3D | PyOpenGL |
+| 8 | [Interpolazione lineare](08-Interpolazione-lineare) | Colore per vertice e interpolazione GPU | PyOpenGL |
+| 9 | [Trasformiamo il triangolo](09-Trasformiamo-il-triangolo) | Rotazione, scala, traslazione, matrix stack | PyOpenGL |
+| 10 | [Trasformazione prospettica](10-Trasformazione-prospettica) | Proiezione prospettica e frustum | PyOpenGL / GLU |
+| 11 | [Aggiungiamo lo zoom](11-Aggiungiamo-lo-zoom) | GL_PROJECTION, GL_MODELVIEW, rotella mouse | PyOpenGL |
 
 ---
 
