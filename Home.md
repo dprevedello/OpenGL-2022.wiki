@@ -1,25 +1,41 @@
-# OpenGL 2022 — Guida passo passo
+# 🎮 OpenGL 2022 — Guida passo passo
 
-Benvenuto nella wiki del progetto **Grafica 3D in Python con OpenGL** — ISIS Andrea Ponti 2022.
+> **Progetto di Grafica 3D in Python** — ISIS Andrea Ponti 2022
 
-Ogni pagina corrisponde a un commit del repository e illustra i concetti introdotti in quello step, con spiegazione e codice completo.
+Benvenuto nella wiki del tutorial! Ogni pagina corrisponde a un commit del repository e accompagna lo studente dalla configurazione dell'ambiente fino alla realizzazione di una scena 3D completa con luci, texture e modelli.
 
-## Indice degli step
-
-| # | Step | Argomento |
-|---|------|-----------|
-| 1 | [Initial commit](01-Initial-commit) | Creazione del repository |
-| 2 | [Inizia l'avventura](02-Inizia-l'avventura) | Primo file Python e struttura del progetto |
-| 3 | [Preparazione environment](03-Preparazione-environment) | Virtual environment e librerie |
-| 4 | [Creiamo la prima finestra](04-Creiamo-la-prima-finestra) | Una finestra con pygame |
-| 5 | [Personalizziamo la finestra](05-Personalizziamo-la-finestra) | Titolo, icona ed eventi da tastiera |
-| 6 | [Creiamo il nostro primo canvas OpenGL](06-Primo-canvas-OpenGL) | Inizializzazione del contesto OpenGL |
-| 7 | [Il primo triangolo](07-Il-primo-triangolo) | Disegnare la prima primitiva 3D |
+![Percorso del tutorial](images/commit-timeline.svg)
 
 ---
 
-## Prerequisiti
+## 📚 Indice degli step
 
-- Python 3.10 o superiore
+| # | Step | Argomento | Tecnologie |
+|:-:|------|-----------|------------|
+| 1 | [Initial commit](01-Initial-commit) | Creazione del repository | Git |
+| 2 | [Inizia l'avventura](02-Inizia-l'avventura) | Primo file Python | Python |
+| 3 | [Preparazione environment](03-Preparazione-environment) | Virtual environment e librerie | pip, venv |
+| 4 | [Creiamo la prima finestra](04-Creiamo-la-prima-finestra) | Una finestra con pygame | pygame |
+| 5 | [Personalizziamo la finestra](05-Personalizziamo-la-finestra) | Titolo, icona, tastiera | pygame |
+| 6 | [Creiamo il primo canvas OpenGL](06-Primo-canvas-OpenGL) | Contesto OpenGL e GPU | PyOpenGL |
+| 7 | [Il primo triangolo](07-Il-primo-triangolo) | Prima primitiva 3D | PyOpenGL |
+
+---
+
+## 🧰 Prerequisiti
+
+- **Python 3.10** o superiore → [python.org](https://www.python.org/)
 - Un terminale (su Windows si consiglia **Windows Terminal**)
-- Familiarità di base con Python
+- Familiarità di base con Python (variabili, funzioni, cicli)
+
+## 🚀 Come seguire il tutorial
+
+Puoi clonare il repository e spostarti su ogni commit per vedere esattamente il codice di quello step:
+
+```bash
+git clone https://github.com/dprevedello/OpenGL-2022.git
+cd OpenGL-2022
+git checkout <hash-del-commit>   # es. git checkout 7be13f3
+```
+
+L'hash di ogni commit è indicato all'inizio di ogni pagina della wiki.

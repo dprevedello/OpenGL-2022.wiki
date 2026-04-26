@@ -1,0 +1,94 @@
+<svg viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg" font-family="monospace, sans-serif">
+  <rect width="680" height="360" fill="#0d1117" rx="12"/>
+
+  <!-- Title -->
+  <text x="340" y="28" text-anchor="middle" font-size="14" fill="#e6edf3" font-weight="bold">Sistema di Coordinate OpenGL (NDC)</text>
+
+  <!-- ===== LEFT: axes ===== -->
+  <!-- Axes background area -->
+  <rect x="40" y="45" width="270" height="270" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Grid lines -->
+  <line x1="175" y1="55" x2="175" y2="305" stroke="#21262d" stroke-width="1"/>
+  <line x1="40" y1="180" x2="310" y2="180" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Y axis -->
+  <line x1="175" y1="290" x2="175" y2="60" stroke="#6e7681" stroke-width="1.5" marker-end="url(#ay)"/>
+  <!-- X axis -->
+  <line x1="55" y1="180" x2="300" y2="180" stroke="#6e7681" stroke-width="1.5" marker-end="url(#ay)"/>
+
+  <!-- Axis labels -->
+  <text x="295" y="195" font-size="12" fill="#6e7681">X</text>
+  <text x="180" y="65" font-size="12" fill="#6e7681">Y</text>
+
+  <!-- NDC tick labels -->
+  <text x="170" y="300" text-anchor="end" font-size="10" fill="#8b949e">-1</text>
+  <text x="170" y="65" text-anchor="end" font-size="10" fill="#8b949e">+1</text>
+  <text x="60" y="195" text-anchor="middle" font-size="10" fill="#8b949e">-1</text>
+  <text x="290" y="195" text-anchor="middle" font-size="10" fill="#8b949e">+1</text>
+  <text x="178" y="195" font-size="10" fill="#8b949e">0</text>
+
+  <!-- Triangle fill -->
+  <polygon points="175,290 175,68 285,290" fill="#f0883e" fill-opacity="0.18" stroke="none"/>
+  <!-- Wait - triangle vertices are: (-1,-1,0), (0,1,0), (1,-1,0)
+       In NDC: left=40+((-1+1)/2)*270=40+0=40... let me recalc
+       area goes x: 55 to 295 (240 wide), y: 65 to 295 (230 tall)
+       center x = 175, center y = 180
+       scale x = 120, scale y = 115
+       (-1,-1): x=175-120=55, y=180+115=295
+       (0,+1): x=175, y=180-115=65
+       (+1,-1): x=175+120=295, y=295
+  -->
+  <polygon points="55,295 175,65 295,295" fill="#f0883e" fill-opacity="0.18"/>
+  <polygon points="55,295 175,65 295,295" fill="none" stroke="#f0883e" stroke-width="2"/>
+
+  <!-- Vertices -->
+  <circle cx="55" cy="295" r="5" fill="#f0883e"/>
+  <circle cx="175" cy="65" r="5" fill="#f0883e"/>
+  <circle cx="295" cy="295" r="5" fill="#f0883e"/>
+
+  <!-- Vertex labels -->
+  <rect x="5" y="288" width="44" height="16" rx="3" fill="#2d1a00"/>
+  <text x="27" y="300" text-anchor="middle" font-size="10" fill="#fbbf24">(-1,-1)</text>
+
+  <rect x="152" y="49" width="44" height="16" rx="3" fill="#2d1a00"/>
+  <text x="174" y="61" text-anchor="middle" font-size="10" fill="#fbbf24">(0,+1)</text>
+
+  <rect x="296" y="288" width="44" height="16" rx="3" fill="#2d1a00"/>
+  <text x="318" y="300" text-anchor="middle" font-size="10" fill="#fbbf24">(+1,-1)</text>
+
+  <!-- Screen frame -->
+  <rect x="55" y="65" width="240" height="230" rx="2" fill="none" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="155" y="340" text-anchor="middle" font-size="10" fill="#6e7681">Spazio visibile: -1 → +1</text>
+
+  <!-- ===== RIGHT: code + explanation ===== -->
+  <rect x="340" y="45" width="320" height="270" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="500" y="70" text-anchor="middle" font-size="12" fill="#e6edf3" font-weight="bold">Come si disegna il triangolo</text>
+
+  <!-- Code block -->
+  <rect x="355" y="80" width="290" height="145" rx="6" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+  <text x="370" y="100" font-size="11" fill="#8b949e">glBegin(GL_TRIANGLES)</text>
+  <text x="370" y="118" font-size="11" fill="#c4b5fd">  glColor3f(<tspan fill="#fbbf24">1</tspan>, <tspan fill="#fbbf24">0.8</tspan>, <tspan fill="#fbbf24">0</tspan>)</text>
+  <text x="370" y="136" font-size="11" fill="#6fb3f7">  glVertex3f(<tspan fill="#fbbf24">-1</tspan>, <tspan fill="#fbbf24">-1</tspan>, <tspan fill="#fbbf24">0</tspan>)</text>
+  <text x="370" y="154" font-size="11" fill="#6fb3f7">  glVertex3f(<tspan fill="#fbbf24"> 0</tspan>, <tspan fill="#fbbf24"> 1</tspan>, <tspan fill="#fbbf24">0</tspan>)</text>
+  <text x="370" y="172" font-size="11" fill="#6fb3f7">  glVertex3f(<tspan fill="#fbbf24"> 1</tspan>, <tspan fill="#fbbf24">-1</tspan>, <tspan fill="#fbbf24">0</tspan>)</text>
+  <text x="370" y="190" font-size="11" fill="#8b949e">glEnd()</text>
+  <!-- Color swatch -->
+  <rect x="562" y="108" width="70" height="16" rx="3" fill="#cccc00"/>
+  <text x="597" y="120" text-anchor="middle" font-size="9" fill="#000">R=1 G=0.8 B=0</text>
+
+  <!-- Legend -->
+  <text x="356" y="248" font-size="11" fill="#8b949e">● glBegin / glEnd</text>
+  <text x="356" y="263" font-size="10" fill="#6e7681">  racchiude una lista di vertici</text>
+  <text x="356" y="280" font-size="11" fill="#6fb3f7">● glVertex3f(x, y, z)</text>
+  <text x="356" y="295" font-size="10" fill="#6e7681">  definisce un punto nello spazio</text>
+
+  <!-- OpenGL pipeline mini -->
+  <text x="500" y="330" text-anchor="middle" font-size="11" fill="#8b949e">3 vertici → 1 triangolo → pixel colorati</text>
+
+  <defs>
+    <marker id="ay" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#6e7681"/>
+    </marker>
+  </defs>
+</svg>

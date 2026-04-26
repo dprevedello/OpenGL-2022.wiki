@@ -1,12 +1,16 @@
-# Step 4 — Creiamo la prima finestra
+# 🪟 Step 4 — Creiamo la prima finestra
 
-> **Commit:** `9fbd201`
+> **Commit:** `9fbd201` &nbsp;|&nbsp; [← Step 3](03-Preparazione-environment) &nbsp;|&nbsp; [Step 5 →](05-Personalizziamo-la-finestra)
 
-## Cosa succede in questo step
+---
 
-Per la prima volta il programma apre una finestra grafica. Viene introdotta la libreria **pygame**, che gestisce la finestra, il loop principale e gli eventi. Il contenuto della finestra è per ora uno sfondo bianco.
+## 🎯 Obiettivo dello step
 
-## Codice — `main.py`
+Per la prima volta il programma apre una **finestra grafica**. Viene introdotta la libreria **pygame**, che gestisce la finestra, il loop principale e tutti gli eventi (mouse, tastiera, chiusura).
+
+---
+
+## 📄 Codice completo — `main.py`
 
 ```python
 import pygame
@@ -36,38 +40,42 @@ if __name__ == "__main__":
     main()
 ```
 
-## Concetti chiave
+---
 
-**`pygame.init()`**
-Inizializza tutti i sottosistemi di pygame (video, audio, input...). Va chiamato prima di qualsiasi altra funzione della libreria.
+## 🧠 Concetti chiave
 
-**`pygame.display.set_mode(size)`**
-Crea la finestra con le dimensioni indicate (larghezza, altezza) in pixel. Restituisce una *surface*, cioè una superficie su cui disegnare.
+### 🔄 Il Game Loop
 
-**Il game loop**
-Il cuore di ogni applicazione grafica è un ciclo infinito (qui `while running`) che ad ogni iterazione:
-1. **Legge gli eventi** (click, tasti, chiusura finestra)
-2. **Aggiorna lo stato** del programma
-3. **Ridisegna** la finestra
+Il cuore di ogni applicazione grafica è un **ciclo infinito** che ad ogni iterazione esegue sempre le stesse tre fasi:
 
-Senza questo loop il programma terminerebbe immediatamente dopo aver aperto la finestra.
+![Game Loop](images/game-loop.svg)
 
-**`pygame.event.get()`**
-Restituisce la lista di tutti gli eventi accumulati dall'ultima chiamata. L'evento `pygame.QUIT` viene generato quando l'utente clicca la X della finestra.
+Senza questo loop il programma terminerebbe immediatamente dopo aver aperto la finestra, senza mostrare nulla.
 
-**`window.fill([R, G, B])`**
-Riempie tutta la superficie con un colore. I valori R, G, B vanno da 0 a 255. `[255, 255, 255]` è bianco.
+---
 
-**`pygame.display.update()`**
-Rende visibili le modifiche alla finestra. Finché non viene chiamato, i cambiamenti al disegno restano in memoria ma non appaiono sullo schermo.
+### 🎮 Le funzioni pygame principali
 
-**`pygame.quit()`**
-Chiude correttamente pygame quando il loop termina, liberando le risorse.
+**`pygame.init()`** — inizializza tutti i sottosistemi di pygame (video, audio, input...). Va sempre chiamata per prima.
 
-## Risultato
+**`pygame.display.set_mode(size)`** — crea la finestra con le dimensioni `(larghezza, altezza)` in pixel. Restituisce una *surface*, la superficie su cui disegnare.
 
-Una finestra 500×500 pixel con sfondo bianco. Si chiude cliccando la X.
+**`pygame.event.get()`** — restituisce la lista di tutti gli eventi accumulati dall'ultima chiamata. L'evento `pygame.QUIT` viene generato quando l'utente clicca la ❌ della finestra.
 
-## Prossimo step
+**`window.fill([R, G, B])`** — riempie tutta la superficie con un colore. I valori R, G, B vanno da `0` a `255`. `[255, 255, 255]` è bianco ⬜, `[0, 0, 0]` è nero ⬛.
 
-[Personalizziamo la finestra →](05-Personalizziamo-la-finestra)
+**`pygame.display.update()`** — rende visibili le modifiche alla finestra. Finché non viene chiamato, i cambiamenti restano in memoria ma non appaiono sullo schermo.
+
+**`pygame.quit()`** — chiude correttamente pygame quando il loop termina, liberando le risorse di sistema.
+
+---
+
+## ✅ Risultato
+
+Una finestra **500×500 pixel** con sfondo bianco. Si chiude cliccando la ❌.
+
+---
+
+## ➡️ Prossimo step
+
+[Step 5 — Personalizziamo la finestra →](05-Personalizziamo-la-finestra)

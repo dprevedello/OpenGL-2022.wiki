@@ -1,12 +1,16 @@
-# Step 3 — Preparazione environment
+# 📦 Step 3 — Preparazione environment
 
-> **Commit:** `d61ba64`
+> **Commit:** `d61ba64` &nbsp;|&nbsp; [← Step 2](02-Inizia-l'avventura) &nbsp;|&nbsp; [Step 4 →](04-Creiamo-la-prima-finestra)
 
-## Cosa succede in questo step
+---
 
-Viene creato il file `requirements.txt` con l'elenco di tutte le librerie necessarie al progetto. Il codice Python non cambia ancora: questo step riguarda la corretta configurazione dell'ambiente di sviluppo.
+## 🎯 Obiettivo dello step
 
-## File — `requirements.txt`
+Configurare l'ambiente di sviluppo: creare un **virtual environment** isolato e installare tutte le librerie necessarie al progetto.
+
+---
+
+## 📄 File creato — `requirements.txt`
 
 ```
 numpy
@@ -19,65 +23,75 @@ opencv-python
 ./PyOpenGL_accelerate-3.1.5-cp310-cp310-win_amd64.whl
 ```
 
-> **Nota:** i file `.whl` di PyOpenGL vanno scaricati manualmente da [https://www.lfd.uci.edu/~gohlke/pythonlibs/#pyopengl](https://www.lfd.uci.edu/~gohlke/pythonlibs/#pyopengl) e copiati nella cartella del progetto prima di eseguire l'installazione. Il suffisso `cp310` indica Python 3.10, `win_amd64` indica Windows a 64 bit.
+> 📌 I file `.whl` di PyOpenGL vanno scaricati manualmente da [lfd.uci.edu/~gohlke](https://www.lfd.uci.edu/~gohlke/pythonlibs/#pyopengl) e copiati nella cartella del progetto. Il suffisso `cp310` indica Python 3.10, `win_amd64` indica Windows 64-bit.
 
-## Librerie utilizzate
+---
 
-| Libreria | Scopo |
-|----------|-------|
-| **pygame** | Creazione della finestra e gestione degli eventi (mouse, tastiera) |
-| **PyOpenGL** | Binding Python delle API OpenGL per il rendering 3D |
-| **PyOpenGL_accelerate** | Versione ottimizzata di PyOpenGL (prestazioni migliori) |
-| **PyGLM** | Matematica vettoriale e matriciale (vettori, matrici di trasformazione) |
-| **PyWavefront** | Caricamento di modelli 3D in formato `.obj` |
-| **numpy** | Operazioni su array numerici |
-| **opencv-python** | Elaborazione di immagini (usato in seguito per le texture) |
+## 🧠 Concetti chiave
 
-## Come configurare l'ambiente
+### 🐍 Cos'è un Virtual Environment?
 
-**1. Crea il virtual environment**
+Un virtual environment è una **cartella isolata** che contiene una copia di Python e dei pacchetti installati, separata dal Python di sistema. Senza di esso, tutti i progetti del computer condividono gli stessi pacchetti — e le stesse versioni — con il rischio di conflitti.
+
+![Virtual Environment](images/virtual-env.svg)
+
+Come si vede nel diagramma: ogni progetto ha il suo ambiente con le sue versioni specifiche. Aggiornare una libreria per un progetto non rompe gli altri.
+
+> 💡 La cartella `venv/` è nel `.gitignore` e **non viene caricata su GitHub**: ogni sviluppatore la ricrea localmente con `pip install -r requirements.txt`.
+
+---
+
+## 🔧 Librerie utilizzate
+
+| Libreria | 🎯 Scopo nel progetto |
+|----------|-----------------------|
+| 🎮 **pygame** | Crea la finestra e gestisce eventi (mouse, tastiera) |
+| 🔺 **PyOpenGL** | Binding Python delle API OpenGL — parla con la GPU |
+| ⚡ **PyOpenGL_accelerate** | Versione ottimizzata di PyOpenGL (prestazioni migliori) |
+| 📐 **PyGLM** | Matematica vettoriale e matriciale (vettori, matrici 4×4) |
+| 🗿 **PyWavefront** | Carica modelli 3D in formato `.obj` |
+| 🔢 **numpy** | Operazioni su array numerici ad alte prestazioni |
+| 🖼️ **opencv-python** | Elaborazione immagini (usato per le texture) |
+
+---
+
+## ⚙️ Istruzioni di configurazione
+
+**1️⃣ Crea il virtual environment**
 
 ```bash
 python -m venv venv
 ```
 
-**2. Attivalo**
+**2️⃣ Attivalo**
 
-Su Windows (Command Prompt):
 ```bash
+# Windows (Command Prompt)
 .\venv\Scripts\activate.bat
-```
 
-Su Windows (PowerShell):
-```bash
+# Windows (PowerShell)
 .\venv\Scripts\Activate.ps1
-```
 
-Su macOS / Linux:
-```bash
+# macOS / Linux
 source venv/bin/activate
 ```
 
-**3. Aggiorna pip**
+> Quando il venv è attivo, vedrai `(venv)` all'inizio del prompt del terminale.
+
+**3️⃣ Aggiorna pip**
 
 ```bash
 python -m pip install --upgrade pip
 ```
 
-**4. Installa le librerie**
+**4️⃣ Installa tutte le librerie**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Concetti chiave
+---
 
-**Virtual environment**
-Un virtual environment è una cartella isolata che contiene una copia di Python e dei pacchetti installati, separata dal Python di sistema. Questo evita conflitti tra versioni di librerie di progetti diversi. La cartella `venv/` è elencata nel `.gitignore` e non viene caricata su GitHub: ogni sviluppatore la ricrea localmente.
+## ➡️ Prossimo step
 
-**`requirements.txt`**
-È il file che documenta le dipendenze del progetto. Chiunque voglia eseguire il codice può installare tutto con un unico comando (`pip install -r requirements.txt`) senza dover sapere quali librerie servono.
-
-## Prossimo step
-
-[Creiamo la prima finestra →](04-Creiamo-la-prima-finestra)
+[Step 4 — Creiamo la prima finestra →](04-Creiamo-la-prima-finestra)

@@ -1,0 +1,51 @@
+<svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="640" height="260" fill="#0d1117" rx="12"/>
+
+  <text x="320" y="28" text-anchor="middle" font-size="14" fill="#e6edf3" font-weight="bold">Virtual Environment — Isolamento dipendenze</text>
+
+  <!-- System Python -->
+  <rect x="20" y="50" width="180" height="150" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="110" y="73" text-anchor="middle" font-size="12" fill="#8b949e" font-weight="bold">🐍 Python di sistema</text>
+  <rect x="35" y="82" width="150" height="24" rx="4" fill="#21262d"/>
+  <text x="110" y="99" text-anchor="middle" font-size="10" fill="#6e7681">numpy 1.21 (progetto A)</text>
+  <rect x="35" y="110" width="150" height="24" rx="4" fill="#21262d"/>
+  <text x="110" y="127" text-anchor="middle" font-size="10" fill="#6e7681">pygame 2.0</text>
+  <rect x="35" y="138" width="150" height="24" rx="4" fill="#21262d"/>
+  <text x="110" y="155" text-anchor="middle" font-size="10" fill="#6e7681">requests 2.26</text>
+  <text x="110" y="192" text-anchor="middle" font-size="9" fill="#da3633">⚠️ conflitti di versione</text>
+
+  <!-- VS arrow -->
+  <text x="222" y="130" text-anchor="middle" font-size="20" fill="#30363d">vs</text>
+
+  <!-- venv box (main highlight) -->
+  <rect x="255" y="40" width="360" height="205" rx="10" fill="#0f1e2d" stroke="#1f6feb" stroke-width="2"/>
+  <text x="435" y="63" text-anchor="middle" font-size="12" fill="#388bfd" font-weight="bold">📦 Virtual Environment (venv/)</text>
+  <text x="435" y="78" text-anchor="middle" font-size="10" fill="#6e7681">ambiente isolato per questo progetto</text>
+
+  <!-- Project A venv -->
+  <rect x="270" y="88" width="155" height="140" rx="6" fill="#161b22" stroke="#8957e5" stroke-width="1.5"/>
+  <text x="347" y="108" text-anchor="middle" font-size="11" fill="#a371f7" font-weight="bold">OpenGL-2022</text>
+  <rect x="282" y="115" width="131" height="22" rx="3" fill="#1c1f2e"/>
+  <text x="347" y="131" text-anchor="middle" font-size="10" fill="#c4b5fd">numpy 1.23</text>
+  <rect x="282" y="140" width="131" height="22" rx="3" fill="#1c1f2e"/>
+  <text x="347" y="156" text-anchor="middle" font-size="10" fill="#c4b5fd">pygame 2.1.2</text>
+  <rect x="282" y="165" width="131" height="22" rx="3" fill="#1c1f2e"/>
+  <text x="347" y="181" text-anchor="middle" font-size="10" fill="#c4b5fd">PyOpenGL 3.1.5</text>
+  <rect x="282" y="190" width="131" height="22" rx="3" fill="#1c1f2e"/>
+  <text x="347" y="206" text-anchor="middle" font-size="10" fill="#c4b5fd">PyGLM 2.5.7</text>
+
+  <!-- Project B venv -->
+  <rect x="440" y="88" width="155" height="140" rx="6" fill="#161b22" stroke="#2ea043" stroke-width="1.5"/>
+  <text x="517" y="108" text-anchor="middle" font-size="11" fill="#2ea043" font-weight="bold">Altro Progetto</text>
+  <rect x="452" y="115" width="131" height="22" rx="3" fill="#0f1f13"/>
+  <text x="517" y="131" text-anchor="middle" font-size="10" fill="#6ee7b7">numpy 1.19</text>
+  <rect x="452" y="140" width="131" height="22" rx="3" fill="#0f1f13"/>
+  <text x="517" y="156" text-anchor="middle" font-size="10" fill="#6ee7b7">django 4.0</text>
+  <rect x="452" y="165" width="131" height="22" rx="3" fill="#0f1f13"/>
+  <text x="517" y="181" text-anchor="middle" font-size="10" fill="#6ee7b7">requests 2.28</text>
+  <rect x="452" y="190" width="131" height="22" rx="3" fill="#0f1f13"/>
+  <text x="517" y="206" text-anchor="middle" font-size="10" fill="#6ee7b7">...</text>
+
+  <!-- Check mark -->
+  <text x="435" y="238" text-anchor="middle" font-size="10" fill="#2ea043">✅ nessun conflitto — ogni progetto usa le sue versioni</text>
+</svg>
