@@ -166,4 +166,4 @@ Un triangolo **giallo-oro** 🟡 su sfondo nero, che occupa quasi tutta la fines
 
 ## ➡️ Prossimo step
 
-Nel prossimo step (**Interpolazione lineare**) vedremo come assegnare un colore diverso a ogni vertice per ottenere sfumature automatiche — il primo assaggio della vera potenza della GPU.
+[Step 8 — Interpolazione lineare →](08-Interpolazione-lineare)
