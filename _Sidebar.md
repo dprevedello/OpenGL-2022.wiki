@@ -1,4 +1,4 @@
-## 📘 OpenGL 2022
+## 📘 Tutorial OpenGL
 
 ### 🏠 Home
 
