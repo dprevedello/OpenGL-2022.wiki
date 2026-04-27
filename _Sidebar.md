@@ -7,7 +7,7 @@
 ### 🚀 Avvio progetto
 
 * [[01-Initial-commit]]
-* [[02-Inizia-l-avventura]]
+* [[02-Inizia-l'avventura]]
 * [[03-Preparazione-environment]]
 
 ### 🪟 Prime finestre
