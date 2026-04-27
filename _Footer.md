@@ -1,5 +1,3 @@
----
-
 Corso realizzato da **Daniele Prevedello**  
 Materiale didattico OpenGL - **ISIS Andrea Ponti - Gallarate**
 
