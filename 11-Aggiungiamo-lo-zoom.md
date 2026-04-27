@@ -202,3 +202,5 @@ La scena risponde alla rotella del mouse 🖱️ e ai tasti `+` / `-`: ruotare l
 ## ➡️ Prossimo step
 
 Nel prossimo step (**Trackball**) implementeremo la rotazione interattiva dell'oggetto con il trascinamento del mouse — il vero controllo 3D.
+
+[Step 12 — Trackball →](12-Trackball)

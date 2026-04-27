@@ -23,6 +23,13 @@ Benvenuto nella wiki del tutorial! Ogni pagina corrisponde a un commit del repos
 | 9 | [Trasformiamo il triangolo](09-Trasformiamo-il-triangolo) | Rotazione, scala, traslazione, matrix stack | PyOpenGL |
 | 10 | [Trasformazione prospettica](10-Trasformazione-prospettica) | Proiezione prospettica e frustum | PyOpenGL / GLU |
 | 11 | [Aggiungiamo lo zoom](11-Aggiungiamo-lo-zoom) | GL_PROJECTION, GL_MODELVIEW, rotella mouse | PyOpenGL |
+| 12 | [Trackball](12-Trackball) | Mouse drag → rotazione 3D | pygame |
+| 13 | [Le animazioni](13-Le-animazioni) | Rotazione automatica, variabili globali, toggle | PyOpenGL |
+| 14 | [Contatore di FPS](14-Contatore-di-FPS) | Overlay 2D, misura FPS, pygameGUI | pygameGUI |
+| 15 | [Impostiamo il frame rate](15-Impostiamo-il-frame-rate) | clock.tick(), animazione indipendente da FPS | pygame |
+| 16 | [Passiamo alla OOP](16-Passiamo-alla-OOP) | Classe Scena, metodi pubblici/privati, media mobile FPS | Python |
+| 17 | [Resize e full screen](17-Resize-e-full-screen) | RESIZABLE, gluPerspective al resize, Win32 hook | pygame / Win32 |
+| 18 | [Interfaccia 2D](18-Interfaccia-2D) | Pulsanti hover/click, fold bar, toggle UI | pygameGUI |
 
 ---
 

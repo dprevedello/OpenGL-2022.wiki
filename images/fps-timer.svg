@@ -1,0 +1,98 @@
+<svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="700" height="300" fill="#0d1117" rx="12"/>
+  <text x="350" y="28" text-anchor="middle" font-size="14" fill="#e6edf3" font-weight="bold">FPS Counter — misura e frame rate cap</text>
+
+  <!-- LEFT: FPS measurement timeline -->
+  <text x="170" y="52" text-anchor="middle" font-size="11" fill="#8b949e">Misurazione FPS</text>
+
+  <rect x="30" y="60" width="280" height="220" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Timeline axis -->
+  <line x1="55" y1="230" x2="290" y2="230" stroke="#6e7681" stroke-width="1.5" marker-end="url(#af)"/>
+  <text x="293" y="234" font-size="9" fill="#6e7681">t</text>
+
+  <!-- t0 marker -->
+  <line x1="70" y1="225" x2="70" y2="235" stroke="#2ea043" stroke-width="1.5"/>
+  <text x="70" y="248" text-anchor="middle" font-size="9" fill="#2ea043">t0</text>
+
+  <!-- t0 + 0.5s marker -->
+  <line x1="200" y1="225" x2="200" y2="235" stroke="#d29922" stroke-width="1.5"/>
+  <text x="200" y="248" text-anchor="middle" font-size="9" fill="#d29922">t0 + 0.5s</text>
+
+  <!-- Frame ticks between t0 and t0+0.5 -->
+  <text x="135" y="185" text-anchor="middle" font-size="9" fill="#388bfd">frame frame frame ...</text>
+  <text x="135" y="200" text-anchor="middle" font-size="9" fill="#6e7681">fps += 1  per ogni frame</text>
+  <rect x="65" y="205" width="140" height="14" rx="3" fill="#0d1117" stroke="#1f6feb" stroke-width="1"/>
+  <text x="135" y="216" text-anchor="middle" font-size="9" fill="#93c5fd" font-family="monospace">fps = 30 (es.)</text>
+
+  <!-- After 0.5s -->
+  <line x1="200" y1="165" x2="200" y2="225" stroke="#d29922" stroke-width="1" stroke-dasharray="3,2"/>
+  <rect x="205" y="155" width="100" height="38" rx="4" fill="#1a1500" stroke="#d29922" stroke-width="1"/>
+  <text x="255" y="170" text-anchor="middle" font-size="9" fill="#d29922">fps_text =</text>
+  <text x="255" y="183" text-anchor="middle" font-size="9" fill="#fbbf24" font-family="monospace">f"{fps*2} FPS"</text>
+
+  <text x="135" y="265" text-anchor="middle" font-size="9" fill="#6e7681">×2 perché l'intervallo è 0.5s</text>
+  <text x="135" y="278" text-anchor="middle" font-size="9" fill="#6e7681">→ 30 frames × 2 = 60 FPS</text>
+
+  <!-- Reset label -->
+  <rect x="200" y="100" width="100" height="24" rx="4" fill="#0f2419" stroke="#2ea043" stroke-width="1"/>
+  <text x="250" y="116" text-anchor="middle" font-size="9" fill="#2ea043">fps = 0  reset</text>
+  <line x1="250" y1="124" x2="250" y2="152" stroke="#2ea043" stroke-width="1" marker-end="url(#afg)"/>
+  <text x="255" y="145" font-size="8" fill="#6e7681">t0 = time.time()</text>
+
+  <!-- Label inizio -->
+  <text x="42" y="128" font-size="9" fill="#2ea043" transform="rotate(-90,42,128)">fps=0</text>
+
+  <!-- DIVIDER -->
+  <line x1="328" y1="45" x2="328" y2="285" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- RIGHT: clock.tick frame rate cap -->
+  <text x="515" y="52" text-anchor="middle" font-size="11" fill="#8b949e">Frame rate cap — clock.tick(60)</text>
+
+  <rect x="345" y="60" width="330" height="220" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Timeline with variable frame lengths -->
+  <line x1="365" y1="220" x2="655" y2="220" stroke="#6e7681" stroke-width="1.5" marker-end="url(#af)"/>
+  <text x="658" y="224" font-size="9" fill="#6e7681">t</text>
+
+  <!-- Senza tick -->
+  <text x="515" y="80" text-anchor="middle" font-size="10" fill="#da3633">❌ Senza clock.tick()</text>
+  <!-- Fast frames of variable length -->
+  <rect x="367" y="90" width="12" height="60" rx="2" fill="#1f6feb" fill-opacity="0.7"/>
+  <rect x="381" y="90" width="8"  height="60" rx="2" fill="#1f6feb" fill-opacity="0.7"/>
+  <rect x="391" y="90" width="18" height="60" rx="2" fill="#1f6feb" fill-opacity="0.7"/>
+  <rect x="411" y="90" width="6"  height="60" rx="2" fill="#1f6feb" fill-opacity="0.7"/>
+  <rect x="419" y="90" width="14" height="60" rx="2" fill="#1f6feb" fill-opacity="0.7"/>
+  <rect x="435" y="90" width="9"  height="60" rx="2" fill="#1f6feb" fill-opacity="0.7"/>
+  <text x="430" y="165" text-anchor="middle" font-size="9" fill="#6e7681">100–1000 FPS variabili</text>
+  <text x="430" y="177" text-anchor="middle" font-size="9" fill="#da3633">animazione irregolare</text>
+
+  <!-- Con tick -->
+  <text x="515" y="195" text-anchor="middle" font-size="10" fill="#2ea043">✅ Con clock.tick(60)</text>
+
+  <!-- Equal spaced frames -->
+  <rect x="367" y="200" width="14" height="14" rx="2" fill="#2ea043" fill-opacity="0.8"/>
+  <rect x="387" y="200" width="14" height="14" rx="2" fill="#2ea043" fill-opacity="0.8"/>
+  <rect x="407" y="200" width="14" height="14" rx="2" fill="#2ea043" fill-opacity="0.8"/>
+  <rect x="427" y="200" width="14" height="14" rx="2" fill="#2ea043" fill-opacity="0.8"/>
+  <rect x="447" y="200" width="14" height="14" rx="2" fill="#2ea043" fill-opacity="0.8"/>
+  <rect x="467" y="200" width="14" height="14" rx="2" fill="#2ea043" fill-opacity="0.8"/>
+
+  <!-- tick = 1/60s annotation -->
+  <line x1="367" y1="218" x2="381" y2="218" stroke="#d29922" stroke-width="1"/>
+  <line x1="367" y1="215" x2="367" y2="221" stroke="#d29922" stroke-width="1"/>
+  <line x1="381" y1="215" x2="381" y2="221" stroke="#d29922" stroke-width="1"/>
+  <text x="374" y="230" text-anchor="middle" font-size="8" fill="#d29922">16.7ms</text>
+  <text x="374" y="240" text-anchor="middle" font-size="8" fill="#d29922">(1/60s)</text>
+
+  <!-- Animation angle formula -->
+  <rect x="490" y="148" width="178" height="38" rx="4" fill="#1c2333" stroke="#1f6feb" stroke-width="1"/>
+  <text x="579" y="163" text-anchor="middle" font-size="9" fill="#8b949e">angolo per frame:</text>
+  <text x="579" y="178" text-anchor="middle" font-size="9" fill="#93c5fd" font-family="monospace">360 / 5 / 60 = 1.2°</text>
+  <text x="579" y="193" text-anchor="middle" font-size="8" fill="#6e7681">→ 1 giro ogni 5 secondi</text>
+
+  <defs>
+    <marker id="af"  markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#6e7681"/></marker>
+    <marker id="afg" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#2ea043"/></marker>
+  </defs>
+</svg>
