@@ -1,78 +1,134 @@
-<svg viewBox="0 0 700 310" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
-  <rect width="700" height="310" fill="#0d1117" rx="12"/>
+<svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <rect width="700" height="400" fill="#0d1117" rx="12"/>
+
+  <!-- TITLE -->
   <text x="350" y="28" text-anchor="middle" font-size="14" fill="#e6edf3" font-weight="bold">Trackball — mouse drag → rotazione 3D</text>
 
-  <!-- LEFT: schermo con freccia drag -->
-  <rect x="30" y="48" width="280" height="240" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-  <text x="170" y="68" text-anchor="middle" font-size="11" fill="#8b949e">Finestra pygame</text>
+  <!-- ═══════════════════════════════════════
+       PANNELLO SINISTRO — finestra pygame
+  ════════════════════════════════════════ -->
+  <rect x="22" y="44" width="282" height="300" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="163" y="62" text-anchor="middle" font-size="11" fill="#8b949e">Finestra pygame</text>
 
-  <!-- Assi schermo -->
-  <text x="42"  y="90"  font-size="9" fill="#6e7681">x →</text>
-  <text x="42"  y="105" font-size="9" fill="#6e7681">y ↓</text>
+  <!-- Assi schermo (in alto a sinistra) -->
+  <text x="35" y="83"  font-size="9" fill="#6e7681">x →</text>
+  <text x="35" y="97"  font-size="9" fill="#6e7681">y ↓</text>
 
-  <!-- Punto di partenza drag -->
-  <circle cx="120" cy="160" r="6" fill="#388bfd" stroke="#1f6feb" stroke-width="1.5"/>
-  <text x="108" y="150" font-size="9" fill="#388bfd">old_x, old_y</text>
+  <!-- Punto di partenza drag (blu) -->
+  <circle cx="95" cy="175" r="6" fill="#388bfd" stroke="#1f6feb" stroke-width="1.5"/>
+  <text x="56"  y="169" text-anchor="middle" font-size="9" fill="#388bfd">old_x,</text>
+  <text x="56"  y="180" text-anchor="middle" font-size="9" fill="#388bfd">old_y</text>
 
-  <!-- Punto di arrivo drag -->
-  <circle cx="210" cy="120" r="6" fill="#f0883e" stroke="#d29922" stroke-width="1.5"/>
-  <text x="222" y="118" font-size="9" fill="#f0883e">event.pos</text>
+  <!-- Punto di arrivo drag (arancione) -->
+  <circle cx="220" cy="120" r="6" fill="#f0883e" stroke="#d29922" stroke-width="1.5"/>
+  <text x="236" y="113" font-size="9" fill="#f0883e">event.</text>
+  <text x="236" y="124" font-size="9" fill="#f0883e">pos</text>
 
-  <!-- Freccia drag -->
-  <line x1="126" y1="155" x2="204" y2="125" stroke="#a371f7" stroke-width="2" marker-end="url(#at)"/>
-  <text x="157" y="133" text-anchor="middle" font-size="9" fill="#a371f7">Δx = +90px</text>
-  <text x="157" y="145" text-anchor="middle" font-size="9" fill="#a371f7">Δy = −40px</text>
+  <!-- Freccia drag (viola) -->
+  <line x1="101" y1="169" x2="214" y2="126" stroke="#a371f7" stroke-width="2" marker-end="url(#arrowDrag)"/>
 
-  <!-- Mouse icon -->
-  <text x="170" y="250" text-anchor="middle" font-size="28" fill="#6e7681">🖱️</text>
-  <text x="170" y="278" text-anchor="middle" font-size="9" fill="#6e7681">tasto sinistro tenuto premuto</text>
+  <!-- Decomposizione a squadra per Δx e Δy -->
+  <!-- Gamba orizzontale (arancione = Δx → roty) -->
+  <line x1="95"  y1="175" x2="220" y2="175" stroke="#f0883e" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <!-- Gamba verticale (giallo = Δy → rotx) -->
+  <line x1="220" y1="175" x2="220" y2="120" stroke="#d29922" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <!-- Angolo retto -->
+  <path d="M 212 175 L 212 167 L 220 167" fill="none" stroke="#6e7681" stroke-width="0.9"/>
 
-  <!-- DIVIDER -->
-  <line x1="325" y1="45" x2="325" y2="295" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
+  <!-- Label Δx (sotto la gamba orizzontale) -->
+  <text x="157" y="190" text-anchor="middle" font-size="10" fill="#f0883e" font-weight="bold">Δx = +125 px</text>
+  <!-- Label Δy (a destra della gamba verticale) -->
+  <text x="235" y="151" font-size="10" fill="#d29922" font-weight="bold">Δy = −55 px</text>
 
-  <!-- RIGHT: formula + 3D axes -->
-  <text x="515" y="65" text-anchor="middle" font-size="11" fill="#8b949e">Conversione in rotazione 3D</text>
+  <!-- Mouse icon e stato -->
+  <text x="163" y="248" text-anchor="middle" font-size="26" fill="#6e7681">🖱️</text>
+  <text x="163" y="272" text-anchor="middle" font-size="9"  fill="#6e7681">tasto sinistro tenuto premuto</text>
+  <text x="163" y="285" text-anchor="middle" font-size="9"  fill="#6e7681">dragging = True</text>
+  <line x1="50" y1="295" x2="276" y2="295" stroke="#30363d" stroke-width="0.5"/>
+  <text x="163" y="312" text-anchor="middle" font-size="8.5" fill="#585f68">MOUSEBUTTONDOWN btn=1 → True</text>
+  <text x="163" y="325" text-anchor="middle" font-size="8.5" fill="#585f68">MOUSEBUTTONUP   btn=1 → False</text>
 
-  <!-- Formula box -->
-  <rect x="340" y="75" width="340" height="70" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-  <text x="356" y="96"  font-size="10" fill="#8b949e">Δx mouse  →  rotazione attorno all'asse Y</text>
-  <text x="356" y="113" font-size="10" fill="#8b949e">Δy mouse  →  rotazione attorno all'asse X</text>
-  <text x="356" y="130" font-size="10" fill="#6e7681" font-family="monospace">roty -= (event.pos[0] - old_x)</text>
+  <!-- DIVISORE VERTICALE -->
+  <line x1="318" y1="42" x2="318" y2="386" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
 
-  <!-- 3D axes -->
-  <text x="515" y="165" text-anchor="middle" font-size="11" fill="#8b949e">Risultato</text>
+  <!-- ═══════════════════════════════════════
+       PANNELLO DESTRO — conversione + assi 3D
+  ════════════════════════════════════════ -->
+  <text x="508" y="63" text-anchor="middle" font-size="11" fill="#8b949e">Conversione in rotazione 3D</text>
 
-  <!-- 3D axis diagram centered at 515, 230 -->
-  <!-- X axis (red) -->
-  <line x1="515" y1="230" x2="580" y2="200" stroke="#f85149" stroke-width="2" marker-end="url(#axr)"/>
-  <text x="588" y="198" font-size="10" fill="#f85149">X</text>
-  <!-- Y axis (green) -->
-  <line x1="515" y1="230" x2="515" y2="170" stroke="#2ea043" stroke-width="2" marker-end="url(#axg)"/>
-  <text x="520" y="165" font-size="10" fill="#2ea043">Y</text>
-  <!-- Z axis (blue) -->
-  <line x1="515" y1="230" x2="450" y2="200" stroke="#388bfd" stroke-width="2" marker-end="url(#axb)"/>
-  <text x="435" y="198" font-size="10" fill="#388bfd">Z</text>
+  <!-- Box formule (più alto, contiene entrambe le righe di codice) -->
+  <rect x="332" y="72" width="352" height="100" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
 
-  <!-- rotY arc around Y -->
-  <path d="M 555 215 A 45 18 -20 0 1 555 248" fill="none" stroke="#f0883e" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <text x="572" y="234" font-size="9" fill="#f0883e">roty</text>
-  <text x="572" y="245" font-size="9" fill="#f0883e">(Δx mouse)</text>
+  <text x="348" y="93"  font-size="10" fill="#f0883e">Δx mouse (←→)  →  rotazione attorno all'asse Y  (yaw)</text>
+  <text x="348" y="110" font-size="10" fill="#d29922">Δy mouse (↑↓)   →  rotazione attorno all'asse X  (pitch)</text>
 
-  <!-- rotX arc around X -->
-  <path d="M 510 178 A 18 40 0 0 0 510 222" fill="none" stroke="#d29922" stroke-width="1.5" stroke-dasharray="3,2"/>
-  <text x="342" y="204" font-size="9" fill="#d29922">rotx</text>
-  <text x="342" y="215" font-size="9" fill="#d29922">(Δy mouse)</text>
-  <line x1="495" y1="208" x2="347" y2="210" stroke="#d29922" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <line x1="345" y1="118" x2="677" y2="118" stroke="#30363d" stroke-width="0.5"/>
 
-  <!-- dragging state box -->
-  <rect x="340" y="268" width="340" height="28" rx="4" fill="#1c1f2e" stroke="#8957e5" stroke-width="1"/>
-  <text x="510" y="281" text-anchor="middle" font-size="10" fill="#a371f7">dragging = True  solo mentre il tasto sinistro è premuto</text>
-  <text x="510" y="292" text-anchor="middle" font-size="9" fill="#6e7681">MOUSEBUTTONDOWN btn=1 → True  |  MOUSEBUTTONUP btn=1 → False</text>
+  <text x="348" y="133" font-size="9.5" fill="#f0883e" font-family="monospace">roty -= (event.pos[0] - old_x)   ← Δx</text>
+  <text x="348" y="151" font-size="9.5" fill="#d29922" font-family="monospace">rotx -= (event.pos[1] - old_y)   ← Δy</text>
 
+  <!-- Titolo sezione assi -->
+  <text x="508" y="194" text-anchor="middle" font-size="11" fill="#8b949e">Assi 3D e rotazioni risultanti</text>
+
+  <!-- ── Diagramma assi 3D, origine (488, 295) ── -->
+
+  <!-- Asse X (rosso) -->
+  <line x1="488" y1="295" x2="562" y2="263" stroke="#f85149" stroke-width="2" marker-end="url(#arrowX)"/>
+  <text x="569"  y="260" font-size="11" fill="#f85149" font-weight="bold">X</text>
+
+  <!-- Asse Y (verde) -->
+  <line x1="488" y1="295" x2="488" y2="218" stroke="#2ea043" stroke-width="2" marker-end="url(#arrowY)"/>
+  <text x="493"  y="213" font-size="11" fill="#2ea043" font-weight="bold">Y</text>
+
+  <!-- Asse Z (blu) -->
+  <line x1="488" y1="295" x2="420" y2="265" stroke="#388bfd" stroke-width="2" marker-end="url(#arrowZ)"/>
+  <text x="406"  y="263" font-size="11" fill="#388bfd" font-weight="bold">Z</text>
+
+  <!-- Arco rotY (attorno all'asse Y, piano orizzontale)
+       Ellisse orizzontale alla base dell'asse Y — mostra la rotazione yaw -->
+  <path d="M 455 280 A 25 13 0 0 1 522 281"
+        fill="none" stroke="#f0883e" stroke-width="2"
+        stroke-dasharray="4,2" marker-end="url(#arrowRY)"/>
+  <text x="524" y="293" font-size="9"  fill="#f0883e" font-weight="bold">roty</text>
+  <text x="524" y="305" font-size="8.5" fill="#f0883e">(Δx →)</text>
+
+  <!-- Arco rotX (attorno all'asse X, piano verticale YZ)
+       Arco verticale a sinistra del centro — mostra la rotazione pitch -->
+  <path d="M 483 220 A 14 30 0 0 0 460 277"
+        fill="none" stroke="#d29922" stroke-width="2"
+        stroke-dasharray="4,2" marker-end="url(#arrowRX)"/>
+  <text x="427" y="233" font-size="9"  fill="#d29922" font-weight="bold">rotx</text>
+  <text x="427" y="245" font-size="8.5" fill="#d29922">(Δy ↓)</text>
+
+  <!-- Oggetto 3D (triangolo stilizzato come riferimento visivo) -->
+  <polygon points="488,248  468,280  508,280"
+           fill="none" stroke="#484f58" stroke-width="1" stroke-dasharray="2,2"/>
+
+  <!-- Box nota dragging (in fondo al pannello) -->
+  <rect x="332" y="331" width="352" height="46" rx="4" fill="#161b22" stroke="#8957e5" stroke-width="1"/>
+  <text x="508" y="344" text-anchor="middle" font-size="10" fill="#a371f7" font-weight="bold">Stato dragging</text>
+  <text x="508" y="359" text-anchor="middle" font-size="9"  fill="#6e7681">la rotazione aggiorna rotx/roty solo se dragging = True</text>
+  <text x="508" y="371" text-anchor="middle" font-size="8.5" fill="#484f58">→ impedisce rotazioni indesiderate al semplice passaggio del mouse</text>
+
+  <!-- ═══ DEFS ═══ -->
   <defs>
-    <marker id="at"  markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L0,7 L7,3.5 z" fill="#a371f7"/></marker>
-    <marker id="axr" markerWidth="6" markerHeight="6" refX="5" refY="3"   orient="auto"><path d="M0,0 L0,6 L6,3 z"   fill="#f85149"/></marker>
-    <marker id="axg" markerWidth="6" markerHeight="6" refX="5" refY="3"   orient="auto"><path d="M0,0 L0,6 L6,3 z"   fill="#2ea043"/></marker>
-    <marker id="axb" markerWidth="6" markerHeight="6" refX="5" refY="3"   orient="auto"><path d="M0,0 L0,6 L6,3 z"   fill="#388bfd"/></marker>
+    <marker id="arrowDrag" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L7,3.5 z" fill="#a371f7"/>
+    </marker>
+    <marker id="arrowRY" markerWidth="7" markerHeight="7" refX="4" refY="2.5" orient="auto">
+      <path d="M0,1 L1,6 L4.5,2.0 z" fill="#f0883e"/>
+    </marker>
+    <marker id="arrowRX" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M1,1 L-1,6 L6,4.5 z" fill="#d29922"/>
+    </marker>
+    <marker id="arrowX" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#f85149"/>
+    </marker>
+    <marker id="arrowY" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#2ea043"/>
+    </marker>
+    <marker id="arrowZ" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#388bfd"/>
+    </marker>
   </defs>
 </svg>
