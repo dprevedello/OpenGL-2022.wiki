@@ -175,4 +175,5 @@ La scena ha ora una barra inferiore con pulsanti **ANIM** (rosso) e **FULL** (ve
 ## ➡️ Prossimo step
 
 Nel prossimo step (**Attiviamo il backface culling**) si inizia a ottimizzare il rendering eliminando le facce degli oggetti che non sono visibili dalla camera.
+
 [Step 19 — Attiviamo il backface culling →](19-Attiviamo-il-backface-culling)
