@@ -1,0 +1,94 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="dot-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f39c12" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#f39c12" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Gradient riempimento triangolo solido -->
+    <linearGradient id="tri-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e74c3c"/>
+      <stop offset="50%" stop-color="#2ecc71"/>
+      <stop offset="100%" stop-color="#5dade2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sfondo -->
+  <rect width="720" height="360" fill="#1a1a2e"/>
+
+  <!-- Titolo -->
+  <text x="360" y="32" text-anchor="middle" font-family="monospace" font-size="16" font-weight="bold" fill="#ecf0f1">glPolygonMode — le tre modalità di rendering</text>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- PANNELLO 1 — GL_FILL -->
+  <!-- ─────────────────────────────────────────── -->
+  <!-- Box pannello -->
+  <rect x="20" y="50" width="210" height="260" rx="10" fill="#12122a" stroke="#2ecc71" stroke-width="1.5"/>
+
+  <!-- Label modalità -->
+  <text x="125" y="78" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#2ecc71">GL_FILL</text>
+  <text x="125" y="96" text-anchor="middle" font-family="monospace" font-size="10" fill="#95a5a6">(default)</text>
+
+  <!-- Triangolo pieno — vertici: (125,130) (60,265) (190,265) -->
+  <polygon points="125,130 60,265 190,265" fill="url(#tri-fill)" stroke="none"/>
+
+  <!-- Label risultato -->
+  <text x="125" y="287" text-anchor="middle" font-family="monospace" font-size="11" fill="#bdc3c7">Superficie piena</text>
+  <text x="125" y="301" text-anchor="middle" font-family="monospace" font-size="10" fill="#7f8c8d">colori interpolati</text>
+
+  <!-- Badge codice -->
+  <rect x="44" y="325" width="162" height="22" rx="4" fill="#1e3a2e"/>
+  <text x="125" y="340" text-anchor="middle" font-family="monospace" font-size="10" fill="#2ecc71">glPolygonMode(..., GL_FILL)</text>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- PANNELLO 2 — GL_LINE  -->
+  <!-- ─────────────────────────────────────────── -->
+  <rect x="255" y="50" width="210" height="260" rx="10" fill="#12122a" stroke="#5dade2" stroke-width="1.5"/>
+
+  <text x="360" y="78" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#5dade2">GL_LINE</text>
+  <text x="360" y="96" text-anchor="middle" font-family="monospace" font-size="10" fill="#95a5a6">(wireframe)</text>
+
+  <!-- Triangolo wireframe — stesso centroide del pannello 1 -->
+  <polygon points="360,130 295,265 425,265" fill="none" stroke="#5dade2" stroke-width="2.5" filter="url(#glow-soft)"/>
+
+  <text x="360" y="287" text-anchor="middle" font-family="monospace" font-size="11" fill="#bdc3c7">Solo i bordi</text>
+  <text x="360" y="301" text-anchor="middle" font-family="monospace" font-size="10" fill="#7f8c8d">struttura visibile</text>
+
+  <rect x="279" y="325" width="162" height="22" rx="4" fill="#1a2e3e"/>
+  <text x="360" y="340" text-anchor="middle" font-family="monospace" font-size="10" fill="#5dade2">glPolygonMode(..., GL_LINE)</text>
+
+  <!-- ─────────────────────────────────────────── -->
+  <!-- PANNELLO 3 — GL_POINT -->
+  <!-- ─────────────────────────────────────────── -->
+  <rect x="490" y="50" width="210" height="260" rx="10" fill="#12122a" stroke="#f39c12" stroke-width="1.5"/>
+
+  <text x="595" y="78" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#f39c12">GL_POINT</text>
+  <text x="595" y="96" text-anchor="middle" font-family="monospace" font-size="10" fill="#95a5a6">(vertici)</text>
+
+  <!-- Solo i tre vertici del triangolo -->
+  <!-- Vertice apice -->
+  <circle cx="595" cy="130" r="7" fill="url(#dot-glow)" filter="url(#glow-soft)"/>
+  <circle cx="595" cy="130" r="5" fill="#f39c12"/>
+  <!-- Vertice basso-sinistra -->
+  <circle cx="530" cy="265" r="7" fill="url(#dot-glow)" filter="url(#glow-soft)"/>
+  <circle cx="530" cy="265" r="5" fill="#f39c12"/>
+  <!-- Vertice basso-destra -->
+  <circle cx="660" cy="265" r="7" fill="url(#dot-glow)" filter="url(#glow-soft)"/>
+  <circle cx="660" cy="265" r="5" fill="#f39c12"/>
+
+  <!-- Linee tratteggiate fantasma per contesto -->
+  <polygon points="595,130 530,265 660,265" fill="none" stroke="#f39c12" stroke-width="0.8" stroke-dasharray="5,5" opacity="0.25"/>
+
+  <text x="595" y="287" text-anchor="middle" font-family="monospace" font-size="11" fill="#bdc3c7">Solo i vertici</text>
+  <text x="595" y="301" text-anchor="middle" font-family="monospace" font-size="10" fill="#7f8c8d">debug topologia</text>
+
+  <rect x="514" y="325" width="162" height="22" rx="4" fill="#2e2614"/>
+  <text x="595" y="340" text-anchor="middle" font-family="monospace" font-size="10" fill="#f39c12">glPolygonMode(..., GL_POINT)</text>
+
+</svg>

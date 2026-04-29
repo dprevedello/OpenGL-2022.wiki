@@ -1,0 +1,146 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#16213e"/>
+    </linearGradient>
+    <linearGradient id="near-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2ecc71"/>
+      <stop offset="100%" stop-color="#1a8a48"/>
+    </linearGradient>
+    <linearGradient id="far-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e74c3c"/>
+      <stop offset="100%" stop-color="#922b21"/>
+    </linearGradient>
+    <linearGradient id="depth-bar-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5dade2"/>
+      <stop offset="100%" stop-color="#1a5276"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#aaaacc"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#2ecc71"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#e74c3c"/>
+    </marker>
+    <filter id="glow-green">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-red">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Sfondo -->
+  <rect width="720" height="360" fill="url(#bg-grad)"/>
+
+  <!-- Titolo -->
+  <text x="360" y="30" text-anchor="middle" font-family="monospace" font-size="14" fill="#aaaacc" letter-spacing="2">DEPTH BUFFER — come funziona il confronto per pixel</text>
+
+  <!-- ===== PANNELLO SINISTRA: senza depth-test ===== -->
+  <!-- Cornice -->
+  <rect x="20" y="48" width="320" height="290" rx="8" fill="#0d0d1a" stroke="#444466" stroke-width="1.5"/>
+
+  <!-- Etichetta pannello -->
+  <rect x="60" y="40" width="240" height="20" rx="4" fill="#e74c3c"/>
+  <text x="180" y="54" text-anchor="middle" font-family="monospace" font-size="11" fill="#ffffff" font-weight="bold">✗  glDisable(GL_DEPTH_TEST)</text>
+
+  <!-- Canvas area sinistra -->
+  <rect x="40" y="68" width="280" height="140" rx="4" fill="#0a0a18" stroke="#333355" stroke-width="1"/>
+  <text x="180" y="84" text-anchor="middle" font-family="monospace" font-size="10" fill="#666688">canvas (color buffer)</text>
+
+  <!-- Triangolo lontano (rosso) — disegnato prima, dovrebbe stare dietro -->
+  <polygon points="90,185 180,95 270,185" fill="url(#far-grad)" opacity="0.9"/>
+  <text x="180" y="152" text-anchor="middle" font-family="monospace" font-size="10" fill="#ffffff">Z = 0.8 (lontano)</text>
+
+  <!-- Triangolo vicino (verde) — disegnato dopo, copre tutto -->
+  <polygon points="60,195 150,120 240,195" fill="url(#near-grad)" opacity="0.85"/>
+  <text x="148" y="170" text-anchor="middle" font-family="monospace" font-size="10" fill="#ffffff">Z = 0.2 (vicino)</text>
+
+  <!-- Badge "disegnato dopo" -->
+  <rect x="55" y="195" width="110" height="16" rx="3" fill="#2ecc71" opacity="0.2"/>
+  <text x="110" y="207" text-anchor="middle" font-family="monospace" font-size="9" fill="#2ecc71">disegnato per 2°</text>
+
+  <!-- Badge "disegnato prima" -->
+  <rect x="195" y="176" width="100" height="16" rx="3" fill="#e74c3c" opacity="0.2"/>
+  <text x="245" y="188" text-anchor="middle" font-family="monospace" font-size="9" fill="#e74c3c">disegnato per 1°</text>
+
+  <!-- Freccia problema -->
+  <line x1="180" y1="218" x2="180" y2="238" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+  <!-- Didascalia problema -->
+  <rect x="40" y="240" width="280" height="38" rx="4" fill="#2c0f0f"/>
+  <text x="180" y="256" text-anchor="middle" font-family="monospace" font-size="10" fill="#e74c3c">⚠ Problema: l'ordine di disegno</text>
+  <text x="180" y="271" text-anchor="middle" font-family="monospace" font-size="10" fill="#cc9999">decide chi è visibile, non la profondità</text>
+
+  <!-- Depth buffer sinistra — tutto "vuoto" / non usato -->
+  <rect x="40" y="286" width="280" height="36" rx="4" fill="#111122" stroke="#333355" stroke-width="1"/>
+  <text x="88" y="300" text-anchor="start" font-family="monospace" font-size="9" fill="#777799">depth buffer:</text>
+  <text x="88" y="314" text-anchor="start" font-family="monospace" font-size="9" fill="#666699">[ ∞  ∞  ∞  ∞  ∞  ∞  ∞  ∞ ]  ← non viene mai scritto</text>
+
+  <!-- ===== PANNELLO DESTRA: con depth-test ===== -->
+  <!-- Cornice -->
+  <rect x="380" y="48" width="320" height="290" rx="8" fill="#0d0d1a" stroke="#444466" stroke-width="1.5"/>
+
+  <!-- Etichetta pannello -->
+  <rect x="420" y="40" width="240" height="20" rx="4" fill="#2ecc71"/>
+  <text x="540" y="54" text-anchor="middle" font-family="monospace" font-size="11" fill="#0a2a14" font-weight="bold">✓  glEnable(GL_DEPTH_TEST)</text>
+
+  <!-- Canvas area destra -->
+  <rect x="400" y="68" width="280" height="140" rx="4" fill="#0a0a18" stroke="#333355" stroke-width="1"/>
+  <text x="540" y="84" text-anchor="middle" font-family="monospace" font-size="10" fill="#666688">canvas (color buffer)</text>
+
+  <!-- Triangolo lontano (rosso) parzialmente coperto -->
+  <polygon points="450,185 540,95 630,185" fill="url(#far-grad)" opacity="0.9"/>
+
+  <!-- Maschera: la parte coperta dal verde è nascosta — simulata con il triangolo verde sopra -->
+  <!-- Triangolo vicino (verde) -->
+  <polygon points="420,195 510,120 600,195" fill="url(#near-grad)" opacity="0.9" filter="url(#glow-green)"/>
+
+  <!-- Label Z sul triangolo rosso (parte visibile) -->
+  <text x="590" y="148" text-anchor="middle" font-family="monospace" font-size="10" fill="#ffffff">Z=0.8</text>
+
+  <!-- Label Z sul triangolo verde -->
+  <text x="490" y="172" text-anchor="middle" font-family="monospace" font-size="10" fill="#ffffff">Z=0.2</text>
+
+  <!-- Freccia confronto -->
+  <line x1="540" y1="218" x2="540" y2="238" stroke="#2ecc71" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Didascalia corretta -->
+  <rect x="400" y="240" width="280" height="38" rx="4" fill="#0a2a14"/>
+  <text x="540" y="256" text-anchor="middle" font-family="monospace" font-size="10" fill="#2ecc71">✓ Corretto: 0.2 &lt; 0.8 → il verde vince</text>
+  <text x="540" y="271" text-anchor="middle" font-family="monospace" font-size="10" fill="#88cc99">indipendentemente dall'ordine di draw</text>
+
+  <!-- Depth buffer destra — con valori reali -->
+  <rect x="400" y="286" width="280" height="36" rx="4" fill="#111122" stroke="#2ecc71" stroke-width="1" opacity="0.6"/>
+  <text x="448" y="300" text-anchor="start" font-family="monospace" font-size="9" fill="#5dade2">depth buffer:</text>
+  <!-- Celle depth buffer -->
+  <rect x="448" y="304" width="20" height="12" rx="2" fill="url(#depth-bar-grad)" opacity="0.8"/>
+  <text x="458" y="313" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffffff">.2</text>
+  <rect x="470" y="304" width="20" height="12" rx="2" fill="url(#depth-bar-grad)" opacity="0.8"/>
+  <text x="480" y="313" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffffff">.2</text>
+  <rect x="492" y="304" width="20" height="12" rx="2" fill="#922b21" opacity="0.8"/>
+  <text x="502" y="313" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffffff">.8</text>
+  <rect x="514" y="304" width="20" height="12" rx="2" fill="#922b21" opacity="0.8"/>
+  <text x="524" y="313" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffffff">.8</text>
+  <rect x="536" y="304" width="20" height="12" rx="2" fill="#922b21" opacity="0.8"/>
+  <text x="546" y="313" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffffff">.8</text>
+  <rect x="558" y="304" width="20" height="12" rx="2" fill="url(#depth-bar-grad)" opacity="0.8"/>
+  <text x="568" y="313" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffffff">.2</text>
+  <text x="592" y="313" text-anchor="start" font-family="monospace" font-size="8" fill="#5dade2">← Z per pixel</text>
+
+  <!-- Linea separatrice centrale -->
+  <line x1="360" y1="48" x2="360" y2="338" stroke="#333355" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- Legenda in basso -->
+  <rect x="13" y="346" width="14" height="4" rx="2" fill="#2ecc71"/>
+  <text x="33" y="351" font-family="monospace" font-size="9" fill="#88cc99">Z piccolo = vicino alla camera</text>
+  <rect x="197" y="346" width="14" height="4" rx="2" fill="#e74c3c"/>
+  <text x="217" y="351" font-family="monospace" font-size="9" fill="#cc9999">Z grande = lontano dalla camera</text>
+  <rect x="383" y="346" width="14" height="4" rx="2" fill="url(#depth-bar-grad)"/>
+  <text x="403" y="351" font-family="monospace" font-size="9" fill="#5dade2">glClear(... | GL_DEPTH_BUFFER_BIT) azzera il buffer ogni frame</text>
+</svg>
