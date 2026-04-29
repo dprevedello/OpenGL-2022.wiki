@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" font-family="monospace, sans-serif">
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- DEFS — must come first so markers are resolved -->
+  <!-- ══════════════════════════════════════════════ -->
+  <defs>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#2ecc71"/>
+    </marker>
+    <marker id="arrowGreenSmall" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#2ecc71"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/>
+    </marker>
+    <marker id="arrowRedSmall" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#e74c3c"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="360" rx="12" fill="#1a1a2e"/>
+
+  <!-- Title -->
+  <text x="360" y="36" text-anchor="middle" fill="#e0e0e0" font-size="16" font-weight="bold">Winding Order — come OpenGL riconosce fronte e retro</text>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- LEFT PANEL — CCW (frontale) -->
+  <!-- ══════════════════════════════════════════════ -->
+  <rect x="30" y="55" width="290" height="255" rx="10" fill="#0d2b1f" stroke="#2ecc71" stroke-width="1.5"/>
+
+  <!-- Panel label -->
+  <text x="175" y="80" text-anchor="middle" fill="#2ecc71" font-size="13" font-weight="bold">Antiorario (CCW) ↺</text>
+
+  <!-- Triangle CCW — vertices: bottom-left, bottom-right, top-center -->
+  <polygon points="85,225 265,225 175,105" fill="#1a4a2e" stroke="#2ecc71" stroke-width="2.5"/>
+
+  <!-- Vertex dots -->
+  <circle cx="85"  cy="225" r="7" fill="#2ecc71"/>
+  <circle cx="265" cy="225" r="7" fill="#2ecc71"/>
+  <circle cx="175" cy="105" r="7" fill="#2ecc71"/>
+
+  <!-- Vertex labels — bottom labels beside dots, top label centered above dot -->
+  <text x="55"  y="222" fill="#a8e6c1" font-size="13" font-weight="bold">V1</text>
+  <text x="272" y="222" fill="#a8e6c1" font-size="13" font-weight="bold">V2</text>
+  <text x="175" y="95"  text-anchor="middle" fill="#a8e6c1" font-size="13" font-weight="bold">V3</text>
+
+  <!-- CCW arrows along edges -->
+  <!-- V1 → V2 (bottom edge, left to right) -->
+  <line x1="100" y1="225" x2="248" y2="225" stroke="#2ecc71" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <!-- V2 → V3 (right edge, bottom-right to top) -->
+  <line x1="258" y1="215" x2="182" y2="116" stroke="#2ecc71" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <!-- V3 → V1 (left edge, top to bottom-left) -->
+  <line x1="168" y1="116" x2="94"  y2="215" stroke="#2ecc71" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Circular rotation arrow — CCW, centered in triangle -->
+  <path d="M 153,172 A 28,28 0 1 0 197,172" fill="none" stroke="#2ecc71" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arrowGreenSmall)"/>
+
+  <!-- Result badge -->
+  <rect x="90" y="245" width="170" height="30" rx="6" fill="#2ecc71"/>
+  <text x="175" y="265" text-anchor="middle" fill="#0d2b1f" font-size="13" font-weight="bold">✅  Frontale — disegnata</text>
+
+  <!-- GL label -->
+  <text x="175" y="293" text-anchor="middle" fill="#5dade2" font-size="12">glFrontFace(GL_CCW)  ← default</text>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- CENTER — Camera icon -->
+  <!-- ══════════════════════════════════════════════ -->
+  <text x="360" y="170" text-anchor="middle" font-size="32">📷</text>
+  <text x="360" y="194" text-anchor="middle" fill="#aaaaaa" font-size="11">Camera</text>
+
+  <!-- Sight lines toward each panel -->
+  <line x1="342" y1="172" x2="302" y2="182" stroke="#555" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="378" y1="172" x2="418" y2="182" stroke="#555" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- RIGHT PANEL — CW (posteriore) -->
+  <!-- ══════════════════════════════════════════════ -->
+  <rect x="400" y="55" width="290" height="255" rx="10" fill="#2b0d0d" stroke="#e74c3c" stroke-width="1.5"/>
+
+  <!-- Panel label -->
+  <text x="545" y="80" text-anchor="middle" fill="#e74c3c" font-size="13" font-weight="bold">Orario (CW) ↻</text>
+
+  <!-- Triangle CW — same visual shape, vertices sent in CW order -->
+  <polygon points="455,225 635,225 545,105" fill="#4a1a1a" stroke="#e74c3c" stroke-width="2.5"/>
+
+  <!-- Vertex dots -->
+  <circle cx="455" cy="225" r="7" fill="#e74c3c"/>
+  <circle cx="635" cy="225" r="7" fill="#e74c3c"/>
+  <circle cx="545" cy="105" r="7" fill="#e74c3c"/>
+
+  <!-- Vertex labels — mirrored positions to match left panel -->
+  <text x="425" y="222" fill="#e8a8a8" font-size="13" font-weight="bold">V1</text>
+  <text x="642" y="222" fill="#e8a8a8" font-size="13" font-weight="bold">V3</text>
+  <text x="545" y="95"  text-anchor="middle" fill="#e8a8a8" font-size="13" font-weight="bold">V2</text>
+
+  <!-- CW arrows — V1→V2 (bottom-left to top), V2→V3 (top to bottom-right), V3→V1 (right to left) -->
+  <!-- V1 → V2 (bottom-left to top) -->
+  <line x1="464" y1="216" x2="536" y2="116" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <!-- V2 → V3 (top to bottom-right) -->
+  <line x1="554" y1="116" x2="626" y2="216" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <!-- V3 → V1 (bottom edge, right to left) -->
+  <line x1="620" y1="225" x2="472" y2="225" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+  <!-- Circular rotation arrow — CW, centered in triangle -->
+  <path d="M 567,172 A 28,28 0 1 1 523,172" fill="none" stroke="#e74c3c" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arrowRedSmall)"/>
+
+  <!-- Result badge -->
+  <rect x="460" y="245" width="170" height="30" rx="6" fill="#e74c3c"/>
+  <text x="545" y="265" text-anchor="middle" fill="#2b0d0d" font-size="13" font-weight="bold">❌  Posteriore — scartata</text>
+
+  <!-- GL label -->
+  <text x="545" y="293" text-anchor="middle" fill="#5dade2" font-size="12">glCullFace(GL_BACK)</text>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- BOTTOM NOTE -->
+  <!-- ══════════════════════════════════════════════ -->
+  <text x="360" y="337" text-anchor="middle" fill="#888888" font-size="11">Stesso triangolo, stesso aspetto visivo — l'unica differenza è l'ordine in cui vengono inviati i vertici</text>
+
+</svg>
