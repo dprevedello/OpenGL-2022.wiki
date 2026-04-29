@@ -209,3 +209,5 @@ Il backface culling è attivo per default. Il triangolo rimane visibile frontalm
 ## ➡️ Prossimo step
 
 Nel prossimo step (**Carichiamo l'oggetto nella GPU**) si passa dalla definizione immediata dei vertici in `glBegin/glEnd` al caricamento dei dati nella memoria della scheda grafica tramite i **Vertex Buffer Object (VBO)**.
+
+[Step 20 — Carichiamo l'oggetto nella GPU →](20-Carichiamo-l'oggetto-nella-GPU)

@@ -1,0 +1,106 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="monospace, sans-serif">
+  <defs>
+    <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#e74c3c"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#2ecc71"/>
+    </marker>
+    <marker id="arrow-gray" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#7f8c8d"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="360" fill="#1a1a2e"/>
+
+  <!-- ─── LEFT PANEL: Immediate Mode ─────────────────────────────── -->
+  <rect x="20" y="40" width="320" height="295" rx="10" fill="#16213e" stroke="#e74c3c" stroke-width="1.5"/>
+  <text x="180" y="30" text-anchor="middle" fill="#e74c3c" font-size="13" font-weight="bold">IMMEDIATE MODE (glBegin/glEnd)</text>
+
+  <!-- Frame label -->
+  <text x="40" y="72" fill="#95a5a6" font-size="11">Frame 1</text>
+  <text x="40" y="142" fill="#95a5a6" font-size="11">Frame 2</text>
+  <text x="40" y="212" fill="#95a5a6" font-size="11">Frame N</text>
+
+  <!-- Frame 1 boxes -->
+  <rect x="90" y="56" width="88" height="28" rx="4" fill="#2c1810" stroke="#e74c3c" stroke-width="1"/>
+  <text x="134" y="74" text-anchor="middle" fill="#e74c3c" font-size="10">RAM (CPU)</text>
+  <line x1="179" y1="70" x2="230" y2="70" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <rect x="232" y="56" width="88" height="28" rx="4" fill="#2c1810" stroke="#e74c3c" stroke-width="1"/>
+  <text x="276" y="74" text-anchor="middle" fill="#e74c3c" font-size="10">VRAM (GPU)</text>
+
+  <!-- Frame 2 boxes -->
+  <rect x="90" y="126" width="88" height="28" rx="4" fill="#2c1810" stroke="#e74c3c" stroke-width="1"/>
+  <text x="134" y="144" text-anchor="middle" fill="#e74c3c" font-size="10">RAM (CPU)</text>
+  <line x1="179" y1="140" x2="230" y2="140" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <rect x="232" y="126" width="88" height="28" rx="4" fill="#2c1810" stroke="#e74c3c" stroke-width="1"/>
+  <text x="276" y="144" text-anchor="middle" fill="#e74c3c" font-size="10">VRAM (GPU)</text>
+
+  <!-- Frame N boxes -->
+  <rect x="90" y="196" width="88" height="28" rx="4" fill="#2c1810" stroke="#e74c3c" stroke-width="1"/>
+  <text x="134" y="214" text-anchor="middle" fill="#e74c3c" font-size="10">RAM (CPU)</text>
+  <line x1="179" y1="210" x2="230" y2="210" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <rect x="232" y="196" width="88" height="28" rx="4" fill="#2c1810" stroke="#e74c3c" stroke-width="1"/>
+  <text x="276" y="214" text-anchor="middle" fill="#e74c3c" font-size="10">VRAM (GPU)</text>
+
+  <!-- Dots between frames -->
+  <text x="180" y="175" text-anchor="middle" fill="#7f8c8d" font-size="16">⋮</text>
+  <text x="180" y="245" text-anchor="middle" fill="#7f8c8d" font-size="16">⋮</text>
+
+  <!-- Transfer label -->
+  <text x="205" y="83" text-anchor="middle" fill="#e74c3c" font-size="9">trasfer.</text>
+  <text x="205" y="153" text-anchor="middle" fill="#e74c3c" font-size="9">trasfer.</text>
+  <text x="205" y="223" text-anchor="middle" fill="#e74c3c" font-size="9">trasfer.</text>
+
+  <!-- Summary box -->
+  <rect x="40" y="262" width="280" height="55" rx="6" fill="#2c1810" stroke="#e74c3c" stroke-width="1"/>
+  <text x="180" y="278" text-anchor="middle" fill="#e74c3c" font-size="11" font-weight="bold">Trasferimento RAM → VRAM</text>
+  <text x="180" y="294" text-anchor="middle" fill="#e74c3c" font-size="11" font-weight="bold">ad ogni singolo frame</text>
+  <text x="180" y="308" text-anchor="middle" fill="#95a5a6" font-size="10">glBegin → glVertex → glEnd</text>
+
+  <!-- ─── RIGHT PANEL: VBO ─────────────────────────────────────────── -->
+  <rect x="380" y="40" width="320" height="295" rx="10" fill="#16213e" stroke="#2ecc71" stroke-width="1.5"/>
+  <text x="540" y="30" text-anchor="middle" fill="#2ecc71" font-size="13" font-weight="bold">VBO (Vertex Buffer Object)</text>
+
+  <!-- Upload phase (once) -->
+  <text x="400" y="72" fill="#95a5a6" font-size="11">Avvio (una volta)</text>
+  <rect x="400" y="78" width="88" height="28" rx="4" fill="#1a3a2a" stroke="#2ecc71" stroke-width="1.5"/>
+  <text x="444" y="96" text-anchor="middle" fill="#2ecc71" font-size="10">RAM (CPU)</text>
+  <line x1="489" y1="92" x2="543" y2="92" stroke="#2ecc71" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="546" y="78" width="88" height="28" rx="4" fill="#1a3a2a" stroke="#2ecc71" stroke-width="1.5"/>
+  <text x="590" y="96" text-anchor="middle" fill="#2ecc71" font-size="10">VRAM (GPU)</text>
+  <text x="507" y="88" text-anchor="middle" fill="#2ecc71" font-size="9">upload</text>
+
+  <!-- Divider -->
+  <line x1="390" y1="120" x2="690" y2="120" stroke="#3d5a4a" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="540" y="136" text-anchor="middle" fill="#95a5a6" font-size="10">↓  ogni frame: solo draw call  ↓</text>
+
+  <!-- Frame 1 read -->
+  <text x="400" y="160" fill="#95a5a6" font-size="11">Frame 1</text>
+  <rect x="546" y="148" width="88" height="28" rx="4" fill="#1a3a2a" stroke="#2ecc71" stroke-width="1.5"/>
+  <text x="590" y="166" text-anchor="middle" fill="#2ecc71" font-size="10">VRAM (GPU)</text>
+  <text x="400" y="170" fill="#5dade2" font-size="9">glDrawArrays</text>
+  <line x1="533" y1="162" x2="490" y2="162" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <text x="517" y="157" text-anchor="middle" fill="#5dade2" font-size="9">legge</text>
+
+  <!-- Frame 2 read -->
+  <text x="400" y="216" fill="#95a5a6" font-size="11">Frame 2</text>
+  <rect x="546" y="204" width="88" height="28" rx="4" fill="#1a3a2a" stroke="#2ecc71" stroke-width="1.5"/>
+  <text x="590" y="222" text-anchor="middle" fill="#2ecc71" font-size="10">VRAM (GPU)</text>
+  <text x="400" y="226" fill="#5dade2" font-size="9">glDrawArrays</text>
+  <line x1="533" y1="218" x2="490" y2="218" stroke="#7f8c8d" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+  <text x="517" y="213" text-anchor="middle" fill="#5dade2" font-size="9">legge</text>
+
+  <!-- Dots -->
+  <text x="540" y="248" text-anchor="middle" fill="#7f8c8d" font-size="16">⋮</text>
+
+  <!-- Summary box -->
+  <rect x="390" y="262" width="300" height="55" rx="6" fill="#1a3a2a" stroke="#2ecc71" stroke-width="1"/>
+  <text x="540" y="278" text-anchor="middle" fill="#2ecc71" font-size="11" font-weight="bold">Trasferimento RAM → VRAM</text>
+  <text x="540" y="294" text-anchor="middle" fill="#2ecc71" font-size="11" font-weight="bold">una sola volta all'avvio</text>
+  <text x="540" y="308" text-anchor="middle" fill="#95a5a6" font-size="10">glGenBuffers → glBufferData → glDrawArrays</text>
+
+  <!-- Center divider line -->
+  <line x1="360" y1="20" x2="360" y2="345" stroke="#2c3e50" stroke-width="1.5"/>
+</svg>
