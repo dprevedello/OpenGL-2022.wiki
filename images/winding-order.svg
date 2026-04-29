@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" font-family="monospace, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" font-family="monospace, sans-serif">
 
   <!-- ══════════════════════════════════════════════ -->
   <!-- DEFS — must come first so markers are resolved -->
@@ -57,7 +57,7 @@
   <path d="M 153,172 A 28,28 0 1 0 197,172" fill="none" stroke="#2ecc71" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arrowGreenSmall)"/>
 
   <!-- Result badge -->
-  <rect x="90" y="245" width="170" height="30" rx="6" fill="#2ecc71"/>
+  <rect x="88" y="245" width="176" height="30" rx="6" fill="#2ecc71"/>
   <text x="175" y="265" text-anchor="middle" fill="#0d2b1f" font-size="13" font-weight="bold">✅  Frontale — disegnata</text>
 
   <!-- GL label -->
@@ -106,7 +106,7 @@
   <path d="M 567,172 A 28,28 0 1 1 523,172" fill="none" stroke="#e74c3c" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arrowRedSmall)"/>
 
   <!-- Result badge -->
-  <rect x="460" y="245" width="170" height="30" rx="6" fill="#e74c3c"/>
+  <rect x="453" y="245" width="190" height="30" rx="6" fill="#e74c3c"/>
   <text x="545" y="265" text-anchor="middle" fill="#2b0d0d" font-size="13" font-weight="bold">❌  Posteriore — scartata</text>
 
   <!-- GL label -->
