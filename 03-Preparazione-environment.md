@@ -19,11 +19,9 @@ pyglet
 PyWavefront
 PyGLM
 opencv-python
-./PyOpenGL-3.1.5-cp310-cp310-win_amd64.whl
-./PyOpenGL_accelerate-3.1.5-cp310-cp310-win_amd64.whl
+PyOpenGL
+PyOpenGL_accelerate
 ```
-
-> 📌 I file `.whl` di PyOpenGL vanno scaricati manualmente da [lfd.uci.edu/~gohlke](https://www.lfd.uci.edu/~gohlke/pythonlibs/#pyopengl) e copiati nella cartella del progetto. Il suffisso `cp310` indica Python 3.10, `win_amd64` indica Windows 64-bit.
 
 ---
 
