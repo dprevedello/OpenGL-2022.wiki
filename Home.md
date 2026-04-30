@@ -30,6 +30,10 @@ Benvenuto nella wiki del tutorial! Ogni pagina corrisponde a un commit del repos
 | 16 | [Passiamo alla OOP](16-Passiamo-alla-OOP) | Classe Scena, metodi pubblici/privati, media mobile FPS | Python |
 | 17 | [Resize e full screen](17-Resize-e-full-screen) | RESIZABLE, gluPerspective al resize, Win32 hook | pygame / Win32 |
 | 18 | [Interfaccia 2D](18-Interfaccia-2D) | Pulsanti hover/click, fold bar, toggle UI | pygameGUI |
+| 19 | [Attiviamo il backface culling](19-Attiviamo-il-backface-culling) | Culling facce posteriori, CCW, pulsante CULL | PyOpenGL |
+| 20 | [Carichiamo l'oggetto nella GPU](20-Carichiamo-l-oggetto-nella-GPU) | Vertex Buffer Object (VBO), caricamento unico | PyOpenGL / numpy |
+| 21 | [Visualizzazione wireframe](21-Visualizzazione-wireframe) | Modalità wireframe, pulsante WIRE, tasto `w` | PyOpenGL |
+| 22 | [Attiviamo il depth-test](22-Attiviamo-il-depth-test) | Depth-test / Z-test, problema del pittore | PyOpenGL |
 
 ---
 
