@@ -1,0 +1,74 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#5dade2"/>
+    </marker>
+    <linearGradient id="faceGradFront" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2ecc71"/>
+      <stop offset="60%" stop-color="#3498db"/>
+      <stop offset="100%" stop-color="#e74c3c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="360" fill="#1a1a2e"/>
+
+  <!-- Title -->
+  <text x="360" y="29" text-anchor="middle" fill="#ecf0f1" font-size="17" font-family="monospace" font-weight="bold">Doppio passaggio di rendering</text>
+
+  <!-- ═══ PANEL 1 ═══  x=60..220, center=140 -->
+  <rect x="60" y="58" width="160" height="175" rx="8" fill="#16213e" stroke="#2c3e50" stroke-width="1.5"/>
+  <text x="140" y="50" text-anchor="middle" fill="#2ecc71" font-size="13" font-family="monospace" font-weight="bold">Passata 1</text>
+
+  <!-- Cube: front face polygon -->
+  <polygon points="90,205 170,205 170,135 90,135" fill="url(#faceGradFront)" opacity="0.92"/>
+  <!-- Cube: top face -->
+  <polygon points="90,135 113,112 193,112 170,135" fill="#27ae60" opacity="0.75"/>
+  <!-- Cube: right face -->
+  <polygon points="170,135 193,112 193,175 170,205" fill="#1a5276" opacity="0.92"/>
+
+  <text x="140" y="248" text-anchor="middle" fill="#95a5a6" font-size="11" font-family="monospace">cubo(buffers)</text>
+  <text x="140" y="264" text-anchor="middle" fill="#2ecc71" font-size="11" font-family="monospace">GL_FILL</text>
+
+  <!-- ═══ ARROW 1 ═══  x=228..272, midpoint x=250 -->
+  <line x1="228" y1="158" x2="268" y2="158" stroke="#5dade2" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="250" y="148" text-anchor="middle" fill="#5dade2" font-size="16" font-family="sans-serif">+</text>
+
+  <!-- ═══ PANEL 2 ═══  x=280..440, center=360 -->
+  <rect x="280" y="58" width="160" height="175" rx="8" fill="#16213e" stroke="#2c3e50" stroke-width="1.5"/>
+  <text x="360" y="50" text-anchor="middle" fill="#f39c12" font-size="13" font-family="monospace" font-weight="bold">Passata 2</text>
+
+  <!-- Cube wireframe only -->
+  <polygon points="310,205 390,205 390,135 310,135" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+  <polygon points="310,135 333,112 413,112 390,135" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+  <polygon points="390,135 413,112 413,175 390,205" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+
+  <text x="360" y="248" text-anchor="middle" fill="#95a5a6" font-size="11" font-family="monospace">cubo(buffers, [1,1,1])</text>
+  <text x="360" y="264" text-anchor="middle" fill="#f39c12" font-size="11" font-family="monospace">GL_LINE  glLineWidth(3)</text>
+
+  <!-- ═══ ARROW 2 ═══  x=448..492, midpoint x=470 -->
+  <line x1="448" y1="158" x2="488" y2="158" stroke="#5dade2" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="470" y="148" text-anchor="middle" fill="#5dade2" font-size="16" font-family="sans-serif">=</text>
+
+  <!-- ═══ PANEL 3 ═══  x=500..660, center=580 -->
+  <rect x="500" y="58" width="160" height="175" rx="8" fill="#16213e" stroke="#5dade2" stroke-width="2"/>
+  <text x="580" y="50" text-anchor="middle" fill="#5dade2" font-size="13" font-family="monospace" font-weight="bold">Risultato</text>
+
+  <!-- Cube solid -->
+  <polygon points="530,205 610,205 610,135 530,135" fill="url(#faceGradFront)" opacity="0.92"/>
+  <polygon points="530,135 553,112 633,112 610,135" fill="#27ae60" opacity="0.75"/>
+  <polygon points="610,135 633,112 633,175 610,205" fill="#1a5276" opacity="0.92"/>
+  <!-- Wireframe overlay on top -->
+  <polygon points="530,205 610,205 610,135 530,135" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+  <polygon points="530,135 553,112 633,112 610,135" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+  <polygon points="610,135 633,112 633,175 610,205" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+
+  <text x="580" y="248" text-anchor="middle" fill="#95a5a6" font-size="11" font-family="monospace">solido + spigoli</text>
+  <text x="580" y="264" text-anchor="middle" fill="#5dade2" font-size="11" font-family="monospace">visibili contemporaneamente</text>
+
+  <!-- ═══ Code annotation strip at bottom ═══ -->
+  <rect x="40" y="286" width="640" height="58" rx="6" fill="#0d1117" stroke="#2c3e50" stroke-width="1"/>
+  <text x="360" y="300" text-anchor="middle" fill="#5dade2" font-size="11" font-family="monospace">glPolygonMode(GL_FRONT_AND_BACK, GL_LINE)  →  ogni faccia diventa solo i suoi quattro bordi</text>
+  <text x="360" y="319" text-anchor="middle" fill="#f39c12" font-size="11" font-family="monospace">glColor3fv([1,1,1])  →  colore bianco uniforme, sovrascrive il VBO dei colori</text>
+  <text x="360" y="337" text-anchor="middle" fill="#95a5a6" font-size="11" font-family="monospace">I VBO nella GPU non vengono duplicati: cambia solo lo stato di rasterizzazione</text>
+</svg>
