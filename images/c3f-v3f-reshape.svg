@@ -1,0 +1,131 @@
+<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#aaaaaa"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="360" fill="#1a1a2e"/>
+
+  <!-- ── Title ── -->
+  <text x="360" y="26" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="bold">Formato C3F_V3F — come reshape separa colori e vertici</text>
+
+  <!-- ══════════════════════════════════════
+       PANEL 1 — vettore piatto (mat.vertices)
+       ══════════════════════════════════════ -->
+  <text x="30" y="47" fill="#aaaaaa" font-size="12">1. mat.vertices — vettore piatto (N × 6 float)</text>
+
+  <!-- 6 celle per il primo vertice, poi "…" -->
+  <!-- Colore: r g b  — in rosso/verde/blu -->
+  <!-- Vertice: x y z — in azzurro -->
+
+  <!-- Cella r -->
+  <rect x="30"  y="68" width="52" height="36" rx="4" fill="#7d1f1f" stroke="#e74c3c" stroke-width="1.5"/>
+  <text x="56"  y="91" text-anchor="middle" fill="#e74c3c" font-size="12">r</text>
+
+  <!-- Cella g -->
+  <rect x="84"  y="68" width="52" height="36" rx="4" fill="#1a4d1a" stroke="#2ecc71" stroke-width="1.5"/>
+  <text x="110" y="91" text-anchor="middle" fill="#2ecc71" font-size="12">g</text>
+
+  <!-- Cella b -->
+  <rect x="138" y="68" width="52" height="36" rx="4" fill="#1a2d4d" stroke="#5dade2" stroke-width="1.5"/>
+  <text x="164" y="91" text-anchor="middle" fill="#5dade2" font-size="12">b</text>
+
+  <!-- Cella x -->
+  <rect x="192" y="68" width="52" height="36" rx="4" fill="#3d2b0a" stroke="#f39c12" stroke-width="1.5"/>
+  <text x="218" y="91" text-anchor="middle" fill="#f39c12" font-size="12">x</text>
+
+  <!-- Cella y -->
+  <rect x="246" y="68" width="52" height="36" rx="4" fill="#3d2b0a" stroke="#f39c12" stroke-width="1.5"/>
+  <text x="272" y="91" text-anchor="middle" fill="#f39c12" font-size="12">y</text>
+
+  <!-- Cella z -->
+  <rect x="300" y="68" width="52" height="36" rx="4" fill="#3d2b0a" stroke="#f39c12" stroke-width="1.5"/>
+  <text x="326" y="91" text-anchor="middle" fill="#f39c12" font-size="12">z</text>
+
+  <!-- Label C3F -->
+  <line x1="30"  y1="62" x2="190" y2="62" stroke="#e05050" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="110" y="59" text-anchor="middle" fill="#e05050" font-size="10">C3F (colore)</text>
+
+  <!-- Label V3F -->
+  <line x1="192" y1="62" x2="352" y2="62" stroke="#f39c12" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="272" y="59" text-anchor="middle" fill="#f39c12" font-size="10">V3F (vertice)</text>
+
+  <!-- dots -->
+  <text x="362" y="91" fill="#aaaaaa" font-size="18">···</text>
+
+  <!-- bracket vertice 0 -->
+  <text x="30" y="120" fill="#888888" font-size="11">▲ indice 0 (vertice 0)</text>
+  <line x1="30" y1="108" x2="352" y2="108" stroke="#555555" stroke-width="1"/>
+  <line x1="30" y1="105" x2="30"  y2="111" stroke="#555555" stroke-width="1"/>
+  <line x1="352" y1="105" x2="352" y2="111" stroke="#555555" stroke-width="1"/>
+
+  <!-- ══════════════════════════════════════
+       Freccia + codice reshape
+       ══════════════════════════════════════ -->
+  <line x1="360" y1="86" x2="400" y2="86" stroke="#aaaaaa" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="405" y="89" fill="#ffffff" font-size="11">data.reshape(N, 2, 3)</text>
+
+  <!-- ══════════════════════════════════════
+       PANEL 2 — array 3D (N, 2, 3)
+       ══════════════════════════════════════ -->
+  <text x="30" y="143" fill="#aaaaaa" font-size="12">2. data.reshape(N, 2, 3)  —  dimensioni: (N vertici, 2 gruppi, 3 float)</text>
+
+  <!-- asse 0: vertice i-esimo — disegno due "righe" rappresentative -->
+  <!-- riga vertice 0 -->
+  <text x="30" y="175" fill="#888888" font-size="11">vertice 0</text>
+
+  <!-- gruppo 0 (colore) -->
+  <rect x="105" y="162" width="120" height="28" rx="4" fill="#3a1010" stroke="#e74c3c" stroke-width="1.5"/>
+  <text x="120" y="181" fill="#e74c3c" font-size="12">r</text>
+  <text x="155" y="181" fill="#2ecc71" font-size="12">g</text>
+  <text x="190" y="181" fill="#5dade2" font-size="12">b</text>
+  <text x="107" y="156" fill="#e74c3c" font-size="10">gruppo 0</text>
+
+  <!-- gruppo 1 (vertice) -->
+  <rect x="240" y="162" width="120" height="28" rx="4" fill="#1a2010" stroke="#f39c12" stroke-width="1.5"/>
+  <text x="255" y="181" fill="#f39c12" font-size="12">x</text>
+  <text x="290" y="181" fill="#f39c12" font-size="12">y</text>
+  <text x="325" y="181" fill="#f39c12" font-size="12">z</text>
+  <text x="242" y="156" fill="#f39c12" font-size="10">gruppo 1</text>
+
+  <!-- riga vertice 1 -->
+  <text x="30" y="213" fill="#888888" font-size="11">vertice 1</text>
+  <rect x="105" y="200" width="120" height="28" rx="4" fill="#3a1010" stroke="#e74c3c" stroke-width="1.5"/>
+  <text x="120" y="219" fill="#e74c3c" font-size="12">r</text>
+  <text x="155" y="219" fill="#2ecc71" font-size="12">g</text>
+  <text x="190" y="219" fill="#5dade2" font-size="12">b</text>
+  <rect x="240" y="200" width="120" height="28" rx="4" fill="#1a2010" stroke="#f39c12" stroke-width="1.5"/>
+  <text x="255" y="219" fill="#f39c12" font-size="12">x</text>
+  <text x="290" y="219" fill="#f39c12" font-size="12">y</text>
+  <text x="325" y="219" fill="#f39c12" font-size="12">z</text>
+
+  <!-- dots vertici -->
+  <text x="60" y="247" fill="#888888" font-size="16">⋮</text>
+  <text x="155" y="247" fill="#888888" font-size="16">⋮</text>
+  <text x="290" y="247" fill="#888888" font-size="16">⋮</text>
+
+  <!-- asse labels -->
+  <text x="380" y="175" fill="#cccccc" font-size="11">asse 0 → vertici (N)</text>
+  <text x="380" y="193" fill="#e74c3c" font-size="11">asse 1 idx 0 → colore</text>
+  <text x="380" y="211" fill="#f39c12" font-size="11">asse 1 idx 1 → posizione</text>
+  <text x="380" y="229" fill="#cccccc" font-size="11">asse 2 → 3 componenti</text>
+
+  <!-- ══════════════════════════════════════
+       PANEL 3 — slice finale
+       ══════════════════════════════════════ -->
+  <text x="30" y="280" fill="#aaaaaa" font-size="12">3. Slicing — estrazione e appiattimento</text>
+
+  <!-- colori -->
+  <rect x="30"  y="292" width="290" height="34" rx="5" fill="#3a1010" stroke="#e74c3c" stroke-width="1.5"/>
+  <text x="175" y="314" text-anchor="middle" fill="#e74c3c" font-size="12">self.colori  = data[:, 0].reshape(-1)</text>
+
+  <!-- vertici -->
+  <rect x="340" y="292" width="340" height="34" rx="5" fill="#1a2010" stroke="#f39c12" stroke-width="1.5"/>
+  <text x="510" y="314" text-anchor="middle" fill="#f39c12" font-size="12">self.vertici = data[:, 1].reshape(-1)</text>
+
+  <!-- label risultato -->
+  <text x="175" y="344" text-anchor="middle" fill="#888888" font-size="11">→ vettore piatto N×3 float (r,g,b,...)</text>
+  <text x="510" y="344" text-anchor="middle" fill="#888888" font-size="11">→ vettore piatto N×3 float (x,y,z,...)</text>
+</svg>
