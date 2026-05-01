@@ -1,0 +1,147 @@
+<svg viewBox="0 0 720 370" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#556677"/>
+    </marker>
+    <marker id="arr-g" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2ecc71"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="370" fill="#1a1a2e"/>
+
+  <!-- ═══ Title ═══ -->
+  <text x="360" y="32" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#ecf0f1">Pipeline di trasformazione MVP</text>
+
+  <!-- ═══ TOP SECTION: transformation chain ═══ -->
+
+  <!-- Node 1 — Model Space -->
+  <ellipse cx="75" cy="82" rx="50" ry="22" fill="#0d200d" stroke="#2ecc71" stroke-width="1.5"/>
+  <text x="75" y="78" text-anchor="middle" font-family="monospace" font-size="10" fill="#2ecc71">Model</text>
+  <text x="75" y="90" text-anchor="middle" font-family="monospace" font-size="10" fill="#2ecc71">Space</text>
+
+  <!-- Arrow 1a -->
+  <line x1="125" y1="82" x2="144" y2="82" stroke="#556677" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- M box -->
+  <rect x="150" y="70" width="34" height="24" rx="4" fill="#0d2b0d" stroke="#2ecc71" stroke-width="2"/>
+  <text x="167" y="87" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#2ecc71">M</text>
+
+  <!-- Arrow 1b -->
+  <line x1="184" y1="82" x2="199" y2="82" stroke="#556677" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Node 2 — World Space -->
+  <ellipse cx="255" cy="82" rx="50" ry="22" fill="#0d1b2a" stroke="#aabbcc" stroke-width="1.5"/>
+  <text x="255" y="78" text-anchor="middle" font-family="monospace" font-size="10" fill="#aabbcc">World</text>
+  <text x="255" y="90" text-anchor="middle" font-family="monospace" font-size="10" fill="#aabbcc">Space</text>
+
+  <!-- Arrow 2a -->
+  <line x1="305" y1="82" x2="324" y2="82" stroke="#556677" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- V box -->
+  <rect x="330" y="70" width="34" height="24" rx="4" fill="#2a1a0d" stroke="#f39c12" stroke-width="2"/>
+  <text x="347" y="87" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#f39c12">V</text>
+
+  <!-- Arrow 2b -->
+  <line x1="364" y1="82" x2="379" y2="82" stroke="#556677" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Node 3 — Camera Space -->
+  <ellipse cx="435" cy="82" rx="50" ry="22" fill="#0d1b2a" stroke="#aabbcc" stroke-width="1.5"/>
+  <text x="435" y="78" text-anchor="middle" font-family="monospace" font-size="10" fill="#aabbcc">Camera</text>
+  <text x="435" y="90" text-anchor="middle" font-family="monospace" font-size="10" fill="#aabbcc">Space</text>
+
+  <!-- Arrow 3a -->
+  <line x1="485" y1="82" x2="514" y2="82" stroke="#556677" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- P box -->
+  <rect x="520" y="70" width="34" height="24" rx="4" fill="#0d0d2a" stroke="#5dade2" stroke-width="2"/>
+  <text x="537" y="87" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#5dade2">P</text>
+
+  <!-- Arrow 3b -->
+  <line x1="554" y1="82" x2="583" y2="82" stroke="#556677" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Node 4 — Clip Space -->
+  <ellipse cx="640" cy="82" rx="50" ry="22" fill="#2a0d0d" stroke="#e74c3c" stroke-width="1.5"/>
+  <text x="640" y="78" text-anchor="middle" font-family="monospace" font-size="10" fill="#e74c3c">Clip</text>
+  <text x="640" y="90" text-anchor="middle" font-family="monospace" font-size="10" fill="#e74c3c">Space</text>
+
+  <!-- Labels below matrix boxes -->
+  <text x="167" y="108" text-anchor="middle" font-family="monospace" font-size="9" fill="#2ecc71">animazione</text>
+  <text x="347" y="108" text-anchor="middle" font-family="monospace" font-size="9" fill="#f39c12">telecamera</text>
+  <text x="537" y="108" text-anchor="middle" font-family="monospace" font-size="9" fill="#5dade2">prospettiva</text>
+
+  <!-- MVP formula line -->
+  <text x="360" y="132" text-anchor="middle" font-family="monospace" font-size="12" fill="#7f8c8d">
+    <tspan>MVP  =  </tspan><tspan fill="#5dade2" font-weight="bold">P</tspan><tspan>  &#215;  </tspan><tspan fill="#f39c12" font-weight="bold">V</tspan><tspan>  &#215;  </tspan><tspan fill="#2ecc71" font-weight="bold">M</tspan>
+  </text>
+  <text x="360" y="147" text-anchor="middle" font-family="monospace" font-size="9" fill="#667788">calcolata una volta sul CPU e inviata alla GPU come uniform</text>
+
+  <!-- Divider -->
+  <line x1="20" y1="158" x2="700" y2="158" stroke="#223344" stroke-width="1"/>
+
+  <!-- ═══ BOTTOM SECTION: CPU panel ═══ -->
+  <rect x="20" y="167" width="295" height="187" rx="8" fill="#0a1520" stroke="#334455" stroke-width="1.5"/>
+  <text x="167" y="185" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#7f8c8d">Python  (CPU)</text>
+
+  <text x="38" y="207" font-family="monospace" font-size="10" fill="#445566"># matrici calcolate in Python con glm</text>
+
+  <text x="38" y="224" font-family="monospace" font-size="10" fill="#2ecc71" font-weight="bold">m_modello</text>
+  <text x="117" y="224" font-family="monospace" font-size="10" fill="#aabbcc"> = glm.rotate(...)</text>
+
+  <text x="38" y="240" font-family="monospace" font-size="10" fill="#f39c12" font-weight="bold">m_vista</text>
+  <text x="99" y="240" font-family="monospace" font-size="10" fill="#aabbcc">    = glm.translate(...)</text>
+
+  <text x="38" y="256" font-family="monospace" font-size="10" fill="#5dade2" font-weight="bold">m_proiezione</text>
+  <text x="131" y="256" font-family="monospace" font-size="10" fill="#aabbcc"> = glm.perspective(...)</text>
+
+  <text x="38" y="278" font-family="monospace" font-size="10" fill="#445566"># combina in una sola matrice 4×4</text>
+
+  <text x="38" y="295" font-family="monospace" font-size="10" fill="#aabbcc">MVP = </text>
+  <text x="82" y="295" font-family="monospace" font-size="10" fill="#5dade2" font-weight="bold">m_proiezione</text>
+  <text x="159" y="295" font-family="monospace" font-size="10" fill="#aabbcc"> *</text>
+
+  <text x="38" y="311" font-family="monospace" font-size="10" fill="#f39c12" font-weight="bold">       m_vista</text>
+  <text x="116" y="311" font-family="monospace" font-size="10" fill="#aabbcc"> *</text>
+
+  <text x="38" y="327" font-family="monospace" font-size="10" fill="#2ecc71" font-weight="bold">       m_modello</text>
+
+  <text x="38" y="343" font-family="monospace" font-size="10" fill="#aabbcc">glUniformMatrix4fv(MVP_uniform, ..., </text>
+  <text x="253" y="343" font-family="monospace" font-size="10" fill="#2ecc71" font-weight="bold">MVP</text>
+  <text x="272" y="343" font-family="monospace" font-size="10" fill="#aabbcc">)</text>
+
+  <!-- Arrow CPU → GPU -->
+  <line x1="318" y1="256" x2="399" y2="256" stroke="#2ecc71" stroke-width="2.5" marker-end="url(#arr-g)"/>
+  <text x="358" y="249" text-anchor="middle" font-family="monospace" font-size="9" fill="#2ecc71">uniform</text>
+  <text x="358" y="268" text-anchor="middle" font-family="monospace" font-size="9" fill="#2ecc71">MVP</text>
+
+  <!-- ═══ BOTTOM SECTION: GPU panel ═══ -->
+  <rect x="405" y="167" width="295" height="187" rx="8" fill="#130a28" stroke="#7d3c98" stroke-width="1.5"/>
+  <text x="552" y="185" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#7f8c8d">Vertex Shader  (GPU)</text>
+
+  <text x="423" y="207" font-family="monospace" font-size="10" fill="#9b59b6">uniform mat4 </text>
+  <text x="527" y="207" font-family="monospace" font-size="10" fill="#e74c3c" font-weight="bold">MVP</text>
+  <text x="550" y="207" font-family="monospace" font-size="10" fill="#9b59b6">;</text>
+
+  <text x="423" y="224" font-family="monospace" font-size="10" fill="#9b59b6">layout(location=</text>
+  <text x="551" y="224" font-family="monospace" font-size="10" fill="#2ecc71">0</text>
+  <text x="559" y="224" font-family="monospace" font-size="10" fill="#9b59b6">) in vec3 pos;</text>
+
+  <text x="423" y="240" font-family="monospace" font-size="10" fill="#9b59b6">layout(location=</text>
+  <text x="551" y="240" font-family="monospace" font-size="10" fill="#f39c12">1</text>
+  <text x="559" y="240" font-family="monospace" font-size="10" fill="#9b59b6">) in vec3 col;</text>
+
+  <text x="423" y="256" font-family="monospace" font-size="10" fill="#9b59b6">out vec3 fragmentColor;</text>
+
+  <text x="423" y="278" font-family="monospace" font-size="10" fill="#9b59b6">void main(){</text>
+
+  <text x="433" y="295" font-family="monospace" font-size="10" fill="#9b59b6">gl_Position = </text>
+  <text x="531" y="295" font-family="monospace" font-size="10" fill="#e74c3c" font-weight="bold">MVP</text>
+  <text x="553" y="295" font-family="monospace" font-size="10" fill="#9b59b6"> *</text>
+
+  <text x="433" y="311" font-family="monospace" font-size="10" fill="#9b59b6">    vec4(pos, 1.0);</text>
+
+  <text x="433" y="327" font-family="monospace" font-size="10" fill="#9b59b6">fragmentColor = col;</text>
+
+  <text x="423" y="343" font-family="monospace" font-size="10" fill="#9b59b6">}</text>
+</svg>
