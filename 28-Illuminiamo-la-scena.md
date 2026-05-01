@@ -1,6 +1,6 @@
 # 💡 Step 28 — Illuminiamo la scena
 
-> **Commit:** `8890738` &nbsp;|&nbsp; [← Step 27](27-Applichiamo-una-texture) &nbsp;|&nbsp; [Step 29 →](29-Prossimo-step)
+> **Commit:** `8890738` &nbsp;|&nbsp; [← Step 27](27-Applichiamo-una-texture)
 
 ---
 
