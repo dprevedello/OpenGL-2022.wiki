@@ -15,7 +15,6 @@ Configurare l'ambiente di sviluppo: creare un **virtual environment** isolato e 
 ```
 numpy
 pygame
-pyglet
 PyWavefront
 PyGLM
 opencv-python
