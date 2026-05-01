@@ -1,134 +1,305 @@
-<svg viewBox="0 0 940 230" xmlns="http://www.w3.org/2000/svg" font-family="monospace, sans-serif">
-  <rect width="940" height="230" fill="#0d1117" rx="12"/>
-  <line x1="30" y1="105" x2="910" y2="105" stroke="#30363d" stroke-width="2"/>
-  <text x="470" y="25" text-anchor="middle" font-size="14" fill="#e6edf3" font-weight="bold">Tutorial OpenGL — Percorso</text>
-  <text x="470" y="43" text-anchor="middle" font-size="10" fill="#6e7681">da "Hello world" alla scena 3D interattiva con interfaccia</text>
-
-  <!-- Step data: cx, label1, label2, fill, stroke -->
-  <!-- 1 -->
-  <circle cx="50"  cy="105" r="12" fill="#238636" stroke="#2ea043" stroke-width="2"/>
-  <text x="50"  y="109" text-anchor="middle" font-size="11" fill="white">1</text>
-  <text x="50"  y="130" text-anchor="middle" font-size="8" fill="#8b949e">Init</text>
-
-  <!-- 2 -->
-  <circle cx="100" cy="105" r="12" fill="#1f6feb" stroke="#388bfd" stroke-width="2"/>
-  <text x="100" y="109" text-anchor="middle" font-size="11" fill="white">2</text>
-  <text x="100" y="130" text-anchor="middle" font-size="8" fill="#8b949e">Hello</text>
-
-  <!-- 3 -->
-  <circle cx="150" cy="105" r="12" fill="#9e6a03" stroke="#d29922" stroke-width="2"/>
-  <text x="150" y="109" text-anchor="middle" font-size="11" fill="white">3</text>
-  <text x="150" y="130" text-anchor="middle" font-size="8" fill="#8b949e">Env</text>
-
-  <!-- 4 -->
-  <circle cx="200" cy="105" r="12" fill="#8957e5" stroke="#a371f7" stroke-width="2"/>
-  <text x="200" y="109" text-anchor="middle" font-size="11" fill="white">4</text>
-  <text x="200" y="130" text-anchor="middle" font-size="8" fill="#8b949e">Finestra</text>
-
-  <!-- 5 -->
-  <circle cx="250" cy="105" r="12" fill="#da3633" stroke="#f85149" stroke-width="2"/>
-  <text x="250" y="109" text-anchor="middle" font-size="11" fill="white">5</text>
-  <text x="250" y="130" text-anchor="middle" font-size="8" fill="#8b949e">Custom</text>
-
-  <!-- 6 -->
-  <circle cx="300" cy="105" r="12" fill="#0e7490" stroke="#06b6d4" stroke-width="2"/>
-  <text x="300" y="109" text-anchor="middle" font-size="11" fill="white">6</text>
-  <text x="300" y="130" text-anchor="middle" font-size="8" fill="#8b949e">Canvas</text>
-
-  <!-- 7 -->
-  <circle cx="350" cy="105" r="12" fill="#b45309" stroke="#f0883e" stroke-width="2"/>
-  <text x="350" y="109" text-anchor="middle" font-size="11" fill="white">7</text>
-  <text x="350" y="130" text-anchor="middle" font-size="8" fill="#8b949e">Triangolo</text>
-
-  <!-- 8 -->
-  <circle cx="400" cy="105" r="12" fill="#7c3aed" stroke="#a78bfa" stroke-width="2"/>
-  <text x="400" y="109" text-anchor="middle" font-size="11" fill="white">8</text>
-  <text x="400" y="130" text-anchor="middle" font-size="8" fill="#8b949e">Interp.</text>
-
-  <!-- 9 -->
-  <circle cx="450" cy="105" r="12" fill="#065f46" stroke="#34d399" stroke-width="2"/>
-  <text x="450" y="109" text-anchor="middle" font-size="11" fill="white">9</text>
-  <text x="450" y="130" text-anchor="middle" font-size="8" fill="#8b949e">Trasf.</text>
-
-  <!-- 10 -->
-  <circle cx="500" cy="105" r="12" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2"/>
-  <text x="500" y="109" text-anchor="middle" font-size="11" fill="white">10</text>
-  <text x="500" y="130" text-anchor="middle" font-size="8" fill="#8b949e">Prosp.</text>
-
-  <!-- 11 -->
-  <circle cx="550" cy="105" r="12" fill="#7f1d1d" stroke="#f87171" stroke-width="2"/>
-  <text x="550" y="109" text-anchor="middle" font-size="11" fill="white">11</text>
-  <text x="550" y="130" text-anchor="middle" font-size="8" fill="#8b949e">Zoom</text>
-
-  <!-- 12 -->
-  <circle cx="600" cy="105" r="12" fill="#134e4a" stroke="#2dd4bf" stroke-width="2"/>
-  <text x="600" y="109" text-anchor="middle" font-size="11" fill="white">12</text>
-  <text x="600" y="130" text-anchor="middle" font-size="8" fill="#8b949e">Trackball</text>
-
-  <!-- 13 -->
-  <circle cx="650" cy="105" r="12" fill="#3b0764" stroke="#e879f9" stroke-width="2"/>
-  <text x="650" y="109" text-anchor="middle" font-size="11" fill="white">13</text>
-  <text x="650" y="130" text-anchor="middle" font-size="8" fill="#8b949e">Anim.</text>
-
-  <!-- 14 -->
-  <circle cx="700" cy="105" r="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
-  <text x="700" y="109" text-anchor="middle" font-size="11" fill="white">14</text>
-  <text x="700" y="130" text-anchor="middle" font-size="8" fill="#8b949e">FPS</text>
-
-  <!-- 15 -->
-  <circle cx="750" cy="105" r="12" fill="#3f3f46" stroke="#a1a1aa" stroke-width="2"/>
-  <text x="750" y="109" text-anchor="middle" font-size="11" fill="white">15</text>
-  <text x="750" y="130" text-anchor="middle" font-size="8" fill="#8b949e">Clock</text>
-
-  <!-- 16 -->
-  <circle cx="800" cy="105" r="12" fill="#166534" stroke="#4ade80" stroke-width="2"/>
-  <text x="800" y="109" text-anchor="middle" font-size="11" fill="white">16</text>
-  <text x="800" y="130" text-anchor="middle" font-size="8" fill="#8b949e">OOP</text>
-
-  <!-- 17 -->
-  <circle cx="850" cy="105" r="12" fill="#1e3a5f" stroke="#93c5fd" stroke-width="2"/>
-  <text x="850" y="109" text-anchor="middle" font-size="11" fill="white">17</text>
-  <text x="850" y="130" text-anchor="middle" font-size="8" fill="#8b949e">Resize</text>
-
-  <!-- 18 highlighted -->
-  <circle cx="910" cy="105" r="16" fill="none" stroke="#f0883e" stroke-width="2" opacity="0.4"/>
-  <circle cx="910" cy="105" r="12" fill="#78350f" stroke="#fb923c" stroke-width="2"/>
-  <text x="910" y="109" text-anchor="middle" font-size="11" fill="white">18</text>
-  <text x="910" y="130" text-anchor="middle" font-size="8" fill="#fb923c">GUI</text>
-  <text x="910" y="141" text-anchor="middle" font-size="8" fill="#fb923c">🎛️</text>
-
-  <!-- Arrows (from cx+12 to next cx-12) -->
-  <line x1="62"  y1="105" x2="88"  y2="105" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="112" y1="105" x2="138" y2="105" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="162" y1="105" x2="188" y2="105" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="212" y1="105" x2="238" y2="105" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="262" y1="105" x2="288" y2="105" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="312" y1="105" x2="338" y2="105" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="362" y1="105" x2="388" y2="105" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="412" y1="105" x2="438" y2="105" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="462" y1="105" x2="488" y2="105" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="512" y1="105" x2="538" y2="105" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="562" y1="105" x2="588" y2="105" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="612" y1="105" x2="638" y2="105" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="662" y1="105" x2="688" y2="105" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="712" y1="105" x2="738" y2="105" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="762" y1="105" x2="788" y2="105" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="812" y1="105" x2="838" y2="105" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="862" y1="105" x2="894" y2="105" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Phase labels under the timeline -->
-  <text x="175" y="170" text-anchor="middle" font-size="9" fill="#6e7681">Step 1–6: setup e OpenGL canvas</text>
-  <text x="425" y="170" text-anchor="middle" font-size="9" fill="#6e7681">Step 7–11: primitive, trasformazioni, prospettiva</text>
-  <text x="730" y="170" text-anchor="middle" font-size="9" fill="#6e7681">Step 12–18: interazione e UI</text>
-
-  <!-- Phase bracket lines -->
-  <line x1="30"  y1="155" x2="322" y2="155" stroke="#30363d" stroke-width="1"/>
-  <line x1="328" y1="155" x2="522" y2="155" stroke="#30363d" stroke-width="1"/>
-  <line x1="528" y1="155" x2="930" y2="155" stroke="#30363d" stroke-width="1"/>
+<svg viewBox="0 0 900 580" xmlns="http://www.w3.org/2000/svg"
+     font-family="'Segoe UI', system-ui, monospace, sans-serif">
 
   <defs>
+    <!-- Arrow marker for step connectors -->
     <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L6,3 z" fill="#30363d"/>
+      <path d="M0,0 L0,6 L6,3 z" fill="#484f58"/>
     </marker>
+    <!-- Arrow marker for wrap connectors (lighter) -->
+    <marker id="arrow-wrap" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#484f58"/>
+    </marker>
+    <!-- Glow filter for last step -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
+
+  <!-- Background -->
+  <rect width="900" height="580" fill="#0d1117" rx="12"/>
+
+  <!-- ── Title ──────────────────────────────────────────── -->
+  <text x="450" y="28" text-anchor="middle" font-size="14" fill="#e6edf3" font-weight="bold">
+    Tutorial OpenGL — Percorso dei 28 step
+  </text>
+  <text x="450" y="48" text-anchor="middle" font-size="12" fill="#6e7681">
+    da "Hello world" alla scena 3D illuminata con shader GLSL e texture
+  </text>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       ROW 1  (steps 1–7)  cy = 100
+       Columns: 65 185 305 425 545 665 785
+       Colors: green(1-3) · purple(4-5) · cyan(6-7)
+  ══════════════════════════════════════════════════════ -->
+  <line x1="30" y1="100" x2="867" y2="100" stroke="#484f58" stroke-width="2"/>
+
+  <!-- Step 1 — Init -->
+  <circle cx="65"  cy="100" r="15" fill="#14532d" stroke="#4ade80" stroke-width="2"/>
+  <text   x="65"  y="104"  text-anchor="middle" font-size="10" fill="white" font-weight="bold">1</text>
+  <text   x="65"  y="127"  text-anchor="middle" font-size="9"  fill="#8b949e">Inizio</text>
+
+  <!-- Step 2 — Hello -->
+  <circle cx="185" cy="100" r="15" fill="#14532d" stroke="#4ade80" stroke-width="2"/>
+  <text   x="185" y="104"  text-anchor="middle" font-size="10" fill="white" font-weight="bold">2</text>
+  <text   x="185" y="127"  text-anchor="middle" font-size="9"  fill="#8b949e">Hello world</text>
+
+  <!-- Step 3 — Env -->
+  <circle cx="305" cy="100" r="15" fill="#14532d" stroke="#4ade80" stroke-width="2"/>
+  <text   x="305" y="104"  text-anchor="middle" font-size="10" fill="white" font-weight="bold">3</text>
+  <text   x="305" y="127"  text-anchor="middle" font-size="9"  fill="#8b949e">Environment</text>
+
+  <!-- Step 4 — Finestra -->
+  <circle cx="425" cy="100" r="15" fill="#3b1a6e" stroke="#a371f7" stroke-width="2"/>
+  <text   x="425" y="104"  text-anchor="middle" font-size="10" fill="white" font-weight="bold">4</text>
+  <text   x="425" y="127"  text-anchor="middle" font-size="9"  fill="#8b949e">Finestra PyGame</text>
+
+  <!-- Step 5 — Custom -->
+  <circle cx="545" cy="100" r="15" fill="#3b1a6e" stroke="#a371f7" stroke-width="2"/>
+  <text   x="545" y="104"  text-anchor="middle" font-size="10" fill="white" font-weight="bold">5</text>
+  <text   x="545" y="127"  text-anchor="middle" font-size="9"  fill="#8b949e">Customizzazione finestra</text>
+
+  <!-- Step 6 — Canvas -->
+  <circle cx="665" cy="100" r="15" fill="#0c3452" stroke="#38bdf8" stroke-width="2"/>
+  <text   x="665" y="104"  text-anchor="middle" font-size="10" fill="white" font-weight="bold">6</text>
+  <text   x="665" y="127"  text-anchor="middle" font-size="9"  fill="#8b949e">Canvas OpenGL</text>
+
+  <!-- Step 7 — Triangolo -->
+  <circle cx="785" cy="100" r="15" fill="#0c3452" stroke="#38bdf8" stroke-width="2"/>
+  <text   x="785" y="104"  text-anchor="middle" font-size="10" fill="white" font-weight="bold">7</text>
+  <text   x="785" y="127"  text-anchor="middle" font-size="9"  fill="#8b949e">Primo Triangolo</text>
+
+  <!-- Arrows row 1 -->
+  <line x1="80"  y1="100" x2="170" y2="100" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="200" y1="100" x2="290" y2="100" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="320" y1="100" x2="410" y2="100" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="440" y1="100" x2="530" y2="100" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="560" y1="100" x2="650" y2="100" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="680" y1="100" x2="770" y2="100" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Phase label row 1 -->
+  <text x="425" y="147" text-anchor="middle" font-size="10" fill="#ffffff">
+    Step 1–7 · Configurazione ambiente, prime finestre e canvas OpenGL
+  </text>
+
+  <!-- Wrap connector 1 → 2 (right-angle path through midY=163) -->
+  <path d="M 800,100 L 866,100 L 866,163 L 28,163 L 28,220 L 48,220"
+        stroke="#484f58" stroke-width="1.5" fill="none"
+        stroke-dasharray="4 3" marker-end="url(#arrow-wrap)"/>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       ROW 2  (steps 8–14)  cy = 220
+       Colors: cyan(8) · blue(9-12) · red(13-14)
+  ══════════════════════════════════════════════════════ -->
+  <line x1="28" y1="220" x2="867" y2="220" stroke="#484f58" stroke-width="2"/>
+
+  <!-- Step 8 — Interpolazione -->
+  <circle cx="65"  cy="220" r="15" fill="#0c3452" stroke="#38bdf8" stroke-width="2"/>
+  <text   x="65"  y="224"  text-anchor="middle" font-size="10" fill="white" font-weight="bold">8</text>
+  <text   x="65"  y="247"  text-anchor="middle" font-size="9"  fill="#8b949e">Interpolazione lineare</text>
+
+  <!-- Step 9 — Trasformazioni -->
+  <circle cx="185" cy="220" r="15" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2"/>
+  <text   x="185" y="224"  text-anchor="middle" font-size="10" fill="white" font-weight="bold">9</text>
+  <text   x="185" y="247"  text-anchor="middle" font-size="9"  fill="#8b949e">Trasformazioni</text>
+
+  <!-- Step 10 — Prospettiva -->
+  <circle cx="305" cy="220" r="15" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2"/>
+  <text   x="305" y="224"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">10</text>
+  <text   x="305" y="247"  text-anchor="middle" font-size="9"  fill="#8b949e">Trasformazione prospettica</text>
+
+  <!-- Step 11 — Zoom -->
+  <circle cx="425" cy="220" r="15" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2"/>
+  <text   x="425" y="224"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">11</text>
+  <text   x="425" y="247"  text-anchor="middle" font-size="9"  fill="#8b949e">Zoom</text>
+
+  <!-- Step 12 — Trackball -->
+  <circle cx="545" cy="220" r="15" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2"/>
+  <text   x="545" y="224"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">12</text>
+  <text   x="545" y="247"  text-anchor="middle" font-size="9"  fill="#8b949e">Trackball</text>
+
+  <!-- Step 13 — Animazioni -->
+  <circle cx="665" cy="220" r="15" fill="#7f1d1d" stroke="#f87171" stroke-width="2"/>
+  <text   x="665" y="224"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">13</text>
+  <text   x="665" y="247"  text-anchor="middle" font-size="9"  fill="#8b949e">Animazioni</text>
+
+  <!-- Step 14 — FPS -->
+  <circle cx="785" cy="220" r="15" fill="#7f1d1d" stroke="#f87171" stroke-width="2"/>
+  <text   x="785" y="224"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">14</text>
+  <text   x="785" y="247"  text-anchor="middle" font-size="9"  fill="#8b949e">Contatore FPS</text>
+
+  <!-- Arrows row 2 -->
+  <line x1="80"  y1="220" x2="170" y2="220" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="200" y1="220" x2="290" y2="220" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="320" y1="220" x2="410" y2="220" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="440" y1="220" x2="530" y2="220" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="560" y1="220" x2="650" y2="220" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="680" y1="220" x2="770" y2="220" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Phase label row 2 -->
+  <text x="425" y="268" text-anchor="middle" font-size="10" fill="#ffffff">
+    Step 8–14 · Colore interpolato, trasformazioni 3D, prospettiva, trackball, animazioni
+  </text>
+
+  <!-- Wrap connector 2 → 3 (midY=283) -->
+  <path d="M 800,220 L 866,220 L 866,283 L 28,283 L 28,340 L 50,340"
+        stroke="#484f58" stroke-width="1.5" fill="none"
+        stroke-dasharray="4 3" marker-end="url(#arrow-wrap)"/>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       ROW 3  (steps 15–21)  cy = 340
+       Colors: red(15) · green(16) · slate(17) · orange(18) · amber(19-21)
+  ══════════════════════════════════════════════════════ -->
+  <line x1="30" y1="340" x2="867" y2="340" stroke="#484f58" stroke-width="2"/>
+
+  <!-- Step 15 — Clock/frame rate -->
+  <circle cx="65"  cy="340" r="15" fill="#7f1d1d" stroke="#f87171" stroke-width="2"/>
+  <text   x="65"  y="344"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">15</text>
+  <text   x="65"  y="367"  text-anchor="middle" font-size="9"  fill="#8b949e">Clock/frame rate</text>
+
+  <!-- Step 16 — OOP -->
+  <circle cx="185" cy="340" r="15" fill="#14532d" stroke="#86efac" stroke-width="2"/>
+  <text   x="185" y="344"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">16</text>
+  <text   x="185" y="367"  text-anchor="middle" font-size="9"  fill="#8b949e">OOP</text>
+
+  <!-- Step 17 — Resize e full screen -->
+  <circle cx="305" cy="340" r="15" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <text   x="305" y="344"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">17</text>
+  <text   x="305" y="367"  text-anchor="middle" font-size="9"  fill="#8b949e">Resize e full screen</text>
+
+  <!-- Step 18 — Interfaccia 2D -->
+  <circle cx="425" cy="340" r="15" fill="#7c2d12" stroke="#fb923c" stroke-width="2"/>
+  <text   x="425" y="344"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">18</text>
+  <text   x="425" y="367"  text-anchor="middle" font-size="9"  fill="#8b949e">Interfaccia 2D</text>
+
+  <!-- Step 19 — Backface culling -->
+  <circle cx="545" cy="340" r="15" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
+  <text   x="545" y="344"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">19</text>
+  <text   x="545" y="367"  text-anchor="middle" font-size="9"  fill="#8b949e">Backface culling</text>
+
+  <!-- Step 20 — Vertex Buffer Object (VBO) -->
+  <circle cx="665" cy="340" r="15" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
+  <text   x="665" y="344"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">20</text>
+  <text   x="665" y="367"  text-anchor="middle" font-size="9"  fill="#8b949e">Vertex Buffer Object (VBO)</text>
+
+  <!-- Step 21 — Wireframe -->
+  <circle cx="785" cy="340" r="15" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
+  <text   x="785" y="344"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">21</text>
+  <text   x="785" y="367"  text-anchor="middle" font-size="9"  fill="#8b949e">Wireframe</text>
+
+  <!-- Arrows row 3 -->
+  <line x1="80"  y1="340" x2="170" y2="340" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="200" y1="340" x2="290" y2="340" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="320" y1="340" x2="410" y2="340" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="440" y1="340" x2="530" y2="340" stroke="#30363d" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="560" y1="340" x2="650" y2="340" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="680" y1="340" x2="770" y2="340" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Phase label row 3 -->
+  <text x="425" y="388" text-anchor="middle" font-size="10" fill="#ffffff">
+    Step 15–21 · Frame rate, OOP, interfaccia 2D, backface culling, VBO, wireframe
+  </text>
+
+  <!-- Wrap connector 3 → 4 (midY=403) -->
+  <path d="M 800,340 L 866,340 L 866,403 L 28,403 L 28,460 L 50,460"
+        stroke="#484f58" stroke-width="1.5" fill="none"
+        stroke-dasharray="4 3" marker-end="url(#arrow-wrap)"/>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       ROW 4  (steps 22–28)  cy = 460
+       Colors: amber(22-24) · teal(25) · violet(26) · rose(27) · yellow(28)
+  ══════════════════════════════════════════════════════ -->
+  <line x1="30" y1="460" x2="795" y2="460" stroke="#484f58" stroke-width="2"/>
+
+  <!-- Step 22 — Depth test -->
+  <circle cx="65"  cy="460" r="15" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
+  <text   x="65"  y="464"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">22</text>
+  <text   x="65"  y="487"  text-anchor="middle" font-size="9"  fill="#8b949e">Depth test</text>
+
+  <!-- Step 23 — Cubo -->
+  <circle cx="185" cy="460" r="15" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
+  <text   x="185" y="464"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">23</text>
+  <text   x="185" y="487"  text-anchor="middle" font-size="9"  fill="#8b949e">Cubo</text>
+
+  <!-- Step 24 — Solid + wireframe -->
+  <circle cx="305" cy="460" r="15" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
+  <text   x="305" y="464"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">24</text>
+  <text   x="305" y="487"  text-anchor="middle" font-size="9"  fill="#8b949e">Oggetti solidi e wireframe</text>
+
+  <!-- Step 25 — Mesh da file -->
+  <circle cx="425" cy="460" r="15" fill="#134e4a" stroke="#2dd4bf" stroke-width="2"/>
+  <text   x="425" y="464"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">25</text>
+  <text   x="425" y="487"  text-anchor="middle" font-size="9"  fill="#8b949e">Mesh da file</text>
+
+  <!-- Step 26 — Shader GLSL -->
+  <circle cx="545" cy="460" r="15" fill="#3b0764" stroke="#e879f9" stroke-width="2"/>
+  <text   x="545" y="464"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">26</text>
+  <text   x="545" y="487"  text-anchor="middle" font-size="9"  fill="#8b949e">Shader GLSL</text>
+
+  <!-- Step 27 — Texture -->
+  <circle cx="665" cy="460" r="15" fill="#881337" stroke="#fb7185" stroke-width="2"/>
+  <text   x="665" y="464"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">27</text>
+  <text   x="665" y="487"  text-anchor="middle" font-size="9"  fill="#8b949e">Applicazione Texture</text>
+
+  <!-- Step 28 — Illuminazione Phong (highlighted — last step) -->
+  <circle cx="785" cy="460" r="20" fill="none" stroke="#fde047" stroke-width="1.5" opacity="0.35"/>
+  <circle cx="785" cy="460" r="15" fill="#713f12" stroke="#fde047" stroke-width="2" filter="url(#glow)"/>
+  <text   x="785" y="464"  text-anchor="middle" font-size="9"  fill="white" font-weight="bold">28</text>
+  <text   x="785" y="487"  text-anchor="middle" font-size="9"  fill="#fde047">Illuminazione Phong</text>
+  <text   x="785" y="498"  text-anchor="middle" font-size="9"  fill="#fde047">💡</text>
+
+  <!-- Arrows row 4 -->
+  <line x1="80"  y1="460" x2="170" y2="460" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="200" y1="460" x2="290" y2="460" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="320" y1="460" x2="410" y2="460" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="440" y1="460" x2="530" y2="460" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="560" y1="460" x2="650" y2="460" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="680" y1="460" x2="766" y2="460" stroke="#484f58" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Phase label row 4 -->
+  <text x="425" y="512" text-anchor="middle" font-size="10" fill="#ffffff">
+    Step 22–28 · Depth test, geometria indicizzata, mesh OBJ, shader GLSL, texture UV, illuminazione Phong
+  </text>
+
+
+  <!-- ── Color legend ───────────────────────────────────── -->
+  <line x1="60" y1="530" x2="840" y2="530" stroke="#21262d" stroke-width="2"/>
+  <rect x="80" y="540" width="685" height="23" rx="4" fill="#3c4e60"/>
+
+  <!-- Dot 1: Setup/Python -->
+  <circle cx="100" cy="552" r="5" fill="#14532d" stroke="#4ade80" stroke-width="1.5"/>
+  <text   x="110"  y="555" font-size="9" fill="#ffffff">Setup</text>
+
+  <!-- Dot 2: Finestre -->
+  <circle cx="170" cy="552" r="5" fill="#3b1a6e" stroke="#a371f7" stroke-width="1.5"/>
+  <text   x="180"  y="555" font-size="9" fill="#ffffff">Finestre</text>
+
+  <!-- Dot 3: Grafica base -->
+  <circle cx="253" cy="552" r="5" fill="#0c3452" stroke="#38bdf8" stroke-width="1.5"/>
+  <circle cx="270" cy="552" r="5" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.5"/>
+  <text   x="280"  y="555" font-size="9" fill="#ffffff">Grafica 3D</text>
+
+  <!-- Dot 4: Anim/UI -->
+  <circle cx="360" cy="552" r="5" fill="#7f1d1d" stroke="#f87171" stroke-width="1.5"/>
+  <circle cx="375" cy="552" r="5" fill="#14532d" stroke="#86efac" stroke-width="1.5"/>
+  <circle cx="390" cy="552" r="5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+  <circle cx="405" cy="552" r="5" fill="#7c2d12" stroke="#fb923c" stroke-width="1.5"/>
+  <text   x="415"  y="555" font-size="9" fill="#ffffff">Anim · OOP · UI</text>
+
+  <!-- Dot 5: Pipeline -->
+  <circle cx="510" cy="552" r="5" fill="#78350f" stroke="#fbbf24" stroke-width="1.5"/>
+  <text   x="520"  y="555" font-size="9" fill="#ffffff">Pipeline</text>
+
+  <!-- Dot 6: Modern rendering -->
+  <circle cx="580" cy="552" r="5" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5"/>
+  <circle cx="595" cy="552" r="5" fill="#3b0764" stroke="#e879f9" stroke-width="1.5"/>
+  <circle cx="610" cy="552" r="5" fill="#881337" stroke="#fb7185" stroke-width="1.5"/>
+  <circle cx="625" cy="552" r="5" fill="#713f12" stroke="#fde047" stroke-width="1.5"/>
+  <text   x="635"  y="555" font-size="9" fill="#ffffff">Mesh · Shader · Texture · Luce</text>
+
 </svg>
