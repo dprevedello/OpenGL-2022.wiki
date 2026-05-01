@@ -34,12 +34,18 @@ Benvenuto nella wiki del tutorial! Ogni pagina corrisponde a un commit del repos
 | 20 | [Carichiamo l'oggetto nella GPU](20-Carichiamo-l-oggetto-nella-GPU) | Vertex Buffer Object (VBO), caricamento unico | PyOpenGL / numpy |
 | 21 | [Visualizzazione wireframe](21-Visualizzazione-wireframe) | Modalità wireframe, pulsante WIRE, tasto `w` | PyOpenGL |
 | 22 | [Attiviamo il depth-test](22-Attiviamo-il-depth-test) | Depth-test / Z-test, problema del pittore | PyOpenGL |
+| 23 | [Disegniamo un cubo](23-Disegniamo-un-cubo) | Cubo con geometria indicizzata e GL_QUADS | PyOpenGL / numpy |
+| 24 | [Oggetti solidi e wireframe](24-Oggetti-solidi-e-wireframe) | Doppio passaggio: solido e wireframe sovrapposto | PyOpenGL |
+| 25 | [Carichiamo una mesh da file](25-Carichiamo-una-mesh-da-file) | Caricamento geometria da file OBJ esterno | PyOpenGL / numpy / pywavefront |
+| 26 | [Scriviamo il primo shader](26-Scriviamo-il-primo-shader) | Pipeline programmabile con vertex e fragment shader | PyOpenGL / GLSL / glm |
+| 27 | [Applichiamo una texture](27-Applichiamo-una-texture) | Texture su mesh con coordinate UV e mipmap | PyOpenGL / GLSL / OpenCV |
+| 28 | [Illuminiamo la scena](28-Illuminiamo-la-scena) | Modello di Phong: ambient, diffuse e specular | PyOpenGL / GLSL / glm |
 
 ---
 
 ## 🧰 Prerequisiti
 
-- **Python 3.10** o superiore → [python.org](https://www.python.org/)
+- **Python 3.12** o superiore → [python.org](https://www.python.org/)
 - Un terminale (su Windows si consiglia **Windows Terminal**)
 - Familiarità di base con Python (variabili, funzioni, cicli)
 

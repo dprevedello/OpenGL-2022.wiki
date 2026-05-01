@@ -52,6 +52,24 @@
 * [[20-Carichiamo-l-oggetto-nella-GPU]]
 * [[21-Visualizzazione-wireframe]]
 * [[22-Attiviamo-il-depth-test]]
+* [[23-Disegniamo-un-cubo]]
+* [[24-Oggetti-solidi-e-wireframe]]
+
+### 🗂️ Geometria e mesh
+
+* [[25-Carichiamo-una-mesh-da-file]]
+
+### ✨ Shading programmabile
+
+* [[26-Scriviamo-il-primo-shader]]
+
+### 🖼️ Texture
+
+* [[27-Applichiamo-una-texture]]
+
+### 💡 Illuminazione
+
+* [[28-Illuminiamo-la-scena]]
 
 ### 🔗 Risorse utili
 
