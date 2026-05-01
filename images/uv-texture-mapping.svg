@@ -1,0 +1,97 @@
+<svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+    <!-- Sfondo scuro stile "Dark Mode" -->
+    <rect width="800" height="420" fill="#1a1a2e" rx="12"/>
+    
+    <!-- TITOLO PRINCIPALE -->
+    <text x="400" y="40" text-anchor="middle" font-size="20" fill="#e6edf3" font-weight="bold">UV TEXTURE MAPPING</text>
+    <line x1="300" y1="55" x2="500" y2="55" stroke="#5b2c6f" stroke-width="2" opacity="0.6" />
+
+    <!-- BOX TEXTURE (Sinistra) -->
+    <rect x="50" y="100" width="310" height="260" rx="10" fill="#0f171e" stroke="#2c3e50" stroke-width="2" />
+    <text x="200" y="90" text-anchor="middle" font-size="18" fill="#a0a0b0" font-weight="bold">Texture Image (2D)</text>
+    
+    <!-- PLANISFERO DETTAGLIATO -->
+	<rect x="68" y="145" width="248" height="196" rx="5" fill="#1b3747" />
+	
+    <g fill="#2d5f4f" opacity="0.8" transform="translate(63, 150) scale(0.55)">
+        <!-- Nord America e Groenlandia -->
+        <path d="M 20 50 L 40 40 L 60 20 L 100 10 L 120 20 L 130 50 L 110 80 L 100 110 L 80 125 L 60 120 L 40 100 L 25 80 Z" />
+		
+		<!-- Groenlandia -->
+        <path d="M 140 5 L 170 5 L 160 35 L 145 30 Z" />
+        
+        <!-- Sud America -->
+        <path d="M 85 135 L 115 140 L 140 160 L 130 200 L 110 250 L 95 270 L 80 230 L 75 180 L 80 150 Z" />
+        
+        <!-- Eurasia -->
+        <path d="M 180 50 L 220 30 L 280 20 L 350 15 L 420 25 L 440 60 L 430 100 L 400 130 L 360 140 L 320 135 L 280 145 L 250 130 L 220 120 L 190 100 L 185 70 Z" />
+		
+		<!-- Sud-est asiatico -->
+        <path d="M 370 145 L 385 155 L 380 170 L 365 165 Z" />
+        
+        <!-- Africa -->
+        <path d="M 195 125 L 250 130 L 280 160 L 275 200 L 255 260 L 230 270 L 210 240 L 190 200 L 185 150 Z" />
+		
+		<!-- Madagascar -->
+        <path d="M 285 220 L 295 225 L 290 250 L 280 245 Z" />
+        
+        <!-- Australia -->
+        <path d="M 360 210 L 410 215 L 420 250 L 380 275 L 355 255 Z" />
+		
+		<!-- Oceania -->
+		<path d="M13,330 L30,320 L60,330 L90,315 L130,320 L180,305 L220,315 L250,300 
+         L280,310 L320,305 L360,320 L410,310 L460,325 L460,344 L13,344 Z" 
+      fill="#D1D5DB" />
+    </g>
+    
+    <!-- Assi U e V -->
+    <path d="M 70 340 L 330 340" stroke="#ff4757" stroke-width="2" marker-end="url(#arrow-u)" />
+    <path d="M 70 340 L 70 130" stroke="#2ed573" stroke-width="2" marker-end="url(#arrow-v)" />
+    <text x="337" y="345" font-family="sans-serif" font-size="14" fill="#ff4757" font-weight="bold">U</text>
+    <text x="65" y="122" font-family="sans-serif" font-size="14" fill="#2ed573" font-weight="bold">V</text>
+
+    <!-- BOX MODELLO (Destra) -->
+    <rect x="450" y="100" width="300" height="260" rx="10" fill="#0f0c1d" stroke="#5b2c6f" stroke-width="2" />
+    <text x="600" y="90" text-anchor="middle" font-size="18" fill="#a0a0b0" font-weight="bold">3D Mesh Model</text>
+
+    <!-- Sfera 3D con wireframe -->
+    <circle cx="600" cy="235" r="85" fill="#161b33" stroke="#3a4a63" stroke-width="1" />
+    <ellipse cx="600" cy="235" rx="85" ry="30" fill="none" stroke="#2c3e50" stroke-width="1" />
+    <ellipse cx="600" cy="235" rx="35" ry="85" fill="none" stroke="#2c3e50" stroke-width="1" />
+    <path d="M 515 235 Q 600 200 685 235" fill="none" stroke="#2c3e50" stroke-width="0.5" />
+    <path d="M 600 150 Q 630 235 600 320" fill="none" stroke="#2c3e50" stroke-width="0.5" />
+
+    <!-- Mapping Point & Vector -->
+    <circle cx="215" cy="180" r="5" fill="#ff4757" />
+    <text x="220" y="170" font-family="monospace" font-size="14" fill="#ff4757" font-weight="bold">P(u, v)</text>
+    
+    <circle cx="605" cy="195" r="5" fill="#2ed573" />
+    <text x="610" y="185" font-family="monospace" font-size="14" fill="#2ed573" font-weight="bold">V(x, y, z)</text>
+
+    <!-- Freccia di collegamento centrale -->
+    <path d="M 370 235 L 440 235" stroke="#2ed573" stroke-width="2" marker-end="url(#arrow-main)" />
+
+    <!-- Linea di corrispondenza tratteggiata -->
+    <path d="M 220 180 C 350 180, 450 195, 595 195" fill="none" stroke="#a0a0b0" stroke-width="2" stroke-dasharray="8,4" opacity="0.6" marker-end="url(#arrow-map)" />
+
+    <!-- Definizioni Marker -->
+    <defs>
+        <marker id="arrow-u" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#ff4757" />
+        </marker>
+        <marker id="arrow-v" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#2ed573" />
+        </marker>
+        <marker id="arrow-main" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#2ed573" />
+        </marker>
+        <marker id="arrow-map" markerWidth="8" markerHeight="8" refX="7" refY="2.5" orient="auto">
+            <path d="M0,0 L0,5 L7,2.5 z" fill="#a0a0b0" />
+        </marker>
+    </defs>
+    
+    <!-- Footer descrittivo -->
+    <text x="400" y="395" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#6c757d">
+        Le coordinate <tspan fill="#ff4757" font-weight="bold">UV</tspan> determinano quale pixel dell'immagine avvolge il vertice <tspan fill="#2ed573" font-weight="bold">XYZ</tspan>
+    </text>
+</svg>
