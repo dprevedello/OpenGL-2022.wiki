@@ -54,8 +54,8 @@ Benvenuto nella wiki del tutorial! Ogni pagina corrisponde a un commit del repos
 Puoi clonare il repository e spostarti su ogni commit per vedere esattamente il codice di quello step:
 
 ```bash
-git clone https://github.com/dprevedello/OpenGL-2022.git
-cd OpenGL-2022
+git clone https://github.com/dprevedello/OpenGL-Tutorial.git
+cd OpenGL-Tutorial
 git checkout <hash-del-commit>   # es. git checkout 7be13f3
 ```
 

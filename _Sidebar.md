@@ -73,6 +73,6 @@
 
 ### 🔗 Risorse utili
 
-* [Repository GitHub](https://github.com/dprevedello/OpenGL-2022)
+* [Repository GitHub](https://github.com/dprevedello/OpenGL-Tutorial)
 * [PyOpenGL Docs](http://pyopengl.sourceforge.net/)
 * [pygame Docs](https://www.pygame.org/docs/)
